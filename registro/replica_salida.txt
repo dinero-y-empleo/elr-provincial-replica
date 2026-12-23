@@ -1,0 +1,485 @@
+Réplica de las simulaciones del artículo — registro de replica.py
+Comienzo: 2026-12-23 11:41:39
+Python 3.12.10; sistema operativo Windows-11-10.0.26300-SP0
+motor.py, SHA-256 809921368bf46a7c27f3034fa16028763ebd153f40302b86510cdc5f19009ba0
+replica.py, SHA-256 8aef82621c44702d2da80df83586eaef3e888584c1fd4bd945a73be92457b7b4
+Pasos: casos, robustez, estabilidad, emision, barridos, reacciones, recesion, circulacion, igualdad, parametros, tablas
+
+== Paso casos ==
+- base: reposo en el período 3598 → resultados/casos/base.csv
+- B1: reposo en el período 227 → resultados/casos/B1.csv
+- B2: reposo en el período 1434 → resultados/casos/B2.csv
+- B3: reposo en el período 12665 → resultados/casos/B3.csv
+- B4: reposo en el período 227 → resultados/casos/B4.csv
+- B5: reposo en el período 226 → resultados/casos/B5.csv
+- C1: reposo en el período 205 → resultados/casos/C1.csv
+- C2: reposo en el período 219 → resultados/casos/C2.csv
+- C3: reposo en el período 207 → resultados/casos/C3.csv
+- C4: reposo en el período 233 → resultados/casos/C4.csv
+- D1: reposo en el período 101 → resultados/casos/D1.csv
+- D2: reposo en el período 2337 → resultados/casos/D2.csv
+- D3: marca de colapso de la moneda en el período 1142 → resultados/casos/D3.csv
+- D4: reposo en el período 2809 → resultados/casos/D4.csv
+- D5: reposo en el período 2280 → resultados/casos/D5.csv
+- D6: reposo en el período 4563 → resultados/casos/D6.csv
+- D7: reposo en el período 2379 → resultados/casos/D7.csv
+- D8: reposo en el período 466 → resultados/casos/D8.csv
+- D9: reposo en el período 101 → resultados/casos/D9.csv
+- P3: reposo en el período 101 (estado de partida; no se guarda)
+- P4: reposo en el período 56 (estado de partida; no se guarda)
+- G1: marca de colapso de la moneda en el período 1150 → resultados/casos/G1.csv
+- G2: reposo en el período 1324 → resultados/casos/G2.csv
+- G3: reposo en el período 2584 → resultados/casos/G3.csv
+- G4: reposo en el período 1587 → resultados/casos/G4.csv
+- G5: reposo en el período 1981 → resultados/casos/G5.csv
+- G6: reposo en el período 226 → resultados/casos/G6.csv
+- G7: marca de colapso de la moneda en el período 1127 → resultados/casos/G7.csv
+- G8: reposo en el período 377 → resultados/casos/G8.csv
+- reversion: reposo en el período 5709 → resultados/casos/reversion.csv
+Tiempo del paso casos: 7.4 segundos.
+
+== Paso robustez ==
+- referencia | referencia | B1: reposo en el período 227; mayor error contra la fórmula 4.796e-10 (U)
+- referencia | referencia | B2: reposo en el período 1434; mayor error contra la fórmula 3.170e-12 (pf)
+- referencia | referencia | C1: reposo en el período 205; mayor error contra la fórmula 4.800e-10 (U)
+- referencia | referencia | C2: reposo en el período 219; mayor error contra la fórmula 7.614e-10 (U)
+- referencia | referencia | D1: reposo en el período 101; mayor error contra la fórmula 2.728e-09 (HD)
+- referencia | referencia | D2: reposo en el período 2337; mayor error contra la fórmula 2.737e-09 (HD)
+- referencia | referencia | D3: colapso en el período 1142; mayor error contra la fórmula 2.737e-09 (crecimiento_VM)
+- referencia | referencia | D4: reposo en el período 2809; mayor error contra la fórmula 1.224e-09 (HD)
+- referencia | referencia | D5: reposo en el período 2280; mayor error contra la fórmula 9.805e-10 (HD)
+- referencia | referencia | D6: reposo en el período 4563; mayor error contra la fórmula 2.801e-09 (rho)
+- referencia | referencia | D8: reposo en el período 466; mayor error contra la fórmula 4.161e-10 (rho)
+- A | k=0.35 | B1: reposo en el período 382; mayor error contra la fórmula 4.060e-10 (U)
+- A | k=0.35 | B2: reposo en el período 1442; mayor error contra la fórmula 3.176e-12 (pf)
+- A | k=0.35 | C1: reposo en el período 343; mayor error contra la fórmula 4.111e-10 (U)
+- A | k=0.35 | C2: reposo en el período 351; mayor error contra la fórmula 8.313e-10 (U)
+- A | k=0.35 | D1: reposo en el período 101; mayor error contra la fórmula 2.723e-09 (HD)
+- A | k=0.35 | D3: colapso en el período 1142; mayor error contra la fórmula 2.732e-09 (crecimiento_VM)
+- A | k=0.35 | D4: reposo en el período 2809; mayor error contra la fórmula 1.224e-09 (HD)
+- A | k=0.35 | D5: reposo en el período 2280; mayor error contra la fórmula 9.805e-10 (HD)
+- A | k=0.35 | D6: reposo en el período 4562; mayor error contra la fórmula 2.779e-09 (rho)
+- A | k=0.35 | D8: reposo en el período 439; mayor error contra la fórmula 4.172e-10 (rho)
+- A | k=0.95 | B1: reposo en el período 185; mayor error contra la fórmula 4.962e-10 (U)
+- A | k=0.95 | B2: reposo en el período 1433; mayor error contra la fórmula 3.121e-12 (pf)
+- A | k=0.95 | C1: reposo en el período 166; mayor error contra la fórmula 4.957e-10 (U)
+- A | k=0.95 | C2: reposo en el período 182; mayor error contra la fórmula 7.456e-10 (U)
+- A | k=0.95 | D1: reposo en el período 101; mayor error contra la fórmula 2.725e-09 (HD)
+- A | k=0.95 | D3: colapso en el período 1142; mayor error contra la fórmula 2.734e-09 (crecimiento_VM)
+- A | k=0.95 | D4: reposo en el período 2809; mayor error contra la fórmula 1.224e-09 (HD)
+- A | k=0.95 | D5: reposo en el período 2280; mayor error contra la fórmula 9.805e-10 (HD)
+- A | k=0.95 | D6: reposo en el período 4502; mayor error contra la fórmula 2.803e-09 (rho)
+- A | k=0.95 | D8: reposo en el período 449; mayor error contra la fórmula 6.140e-10 (HD)
+- A | phi=0.0005 | B1: reposo en el período 227; mayor error contra la fórmula 1.201e-09 (U)
+- A | phi=0.0005 | B2: reposo en el período 2747; mayor error contra la fórmula 6.351e-12 (pf)
+- A | phi=0.0005 | C1: reposo en el período 205; mayor error contra la fórmula 1.201e-09 (U)
+- A | phi=0.0005 | C2: reposo en el período 219; mayor error contra la fórmula 1.674e-09 (U)
+- A | phi=0.0005 | D1: reposo en el período 101; mayor error contra la fórmula 6.334e-09 (HD)
+- A | phi=0.0005 | D3: colapso en el período 1142; mayor error contra la fórmula 6.343e-09 (crecimiento_VM)
+- A | phi=0.0005 | D4: reposo en el período 2809; mayor error contra la fórmula 1.299e-09 (rho)
+- A | phi=0.0005 | D5: reposo en el período 2280; mayor error contra la fórmula 1.817e-09 (rho)
+- A | phi=0.0005 | D6: reposo en el período 4563; mayor error contra la fórmula 6.407e-09 (rho)
+- A | phi=0.0005 | D8: reposo en el período 466; mayor error contra la fórmula 9.663e-10 (rho)
+- A | phi=0.002 | B1: reposo en el período 227; mayor error contra la fórmula 1.350e-10 (U)
+- A | phi=0.002 | B2: reposo en el período 760; mayor error contra la fórmula 1.523e-12 (pf)
+- A | phi=0.002 | C1: reposo en el período 205; mayor error contra la fórmula 1.354e-10 (U)
+- A | phi=0.002 | C2: reposo en el período 219; mayor error contra la fórmula 3.253e-10 (U)
+- A | phi=0.002 | D1: reposo en el período 101; mayor error contra la fórmula 1.005e-09 (HD)
+- A | phi=0.002 | D3: colapso en el período 1142; mayor error contra la fórmula 1.014e-09 (crecimiento_VM)
+- A | phi=0.002 | D4: reposo en el período 2809; mayor error contra la fórmula 1.224e-09 (HD)
+- A | phi=0.002 | D5: reposo en el período 2280; mayor error contra la fórmula 9.805e-10 (HD)
+- A | phi=0.002 | D6: reposo en el período 4563; mayor error contra la fórmula 1.078e-09 (rho)
+- A | phi=0.002 | D8: reposo en el período 466; mayor error contra la fórmula 1.532e-10 (rho)
+- A | kM=0.35 | D1: reposo en el período 137; mayor error contra la fórmula 2.714e-09 (HD)
+- A | kM=0.35 | D3: colapso en el período 1181; mayor error contra la fórmula 2.737e-09 (crecimiento_VM)
+- A | kM=0.35 | D4: reposo en el período 2790; mayor error contra la fórmula 1.204e-09 (HD)
+- A | kM=0.35 | D5: reposo en el período 2280; mayor error contra la fórmula 9.805e-10 (HD)
+- A | kM=0.35 | D6: reposo en el período 4584; mayor error contra la fórmula 2.799e-09 (rho)
+- A | kM=0.35 | D8: reposo en el período 535; mayor error contra la fórmula 3.235e-09 (HD)
+- A | kM=0.95 | D1: reposo en el período 91; mayor error contra la fórmula 2.730e-09 (HD)
+- A | kM=0.95 | D3: colapso en el período 1129; mayor error contra la fórmula 2.737e-09 (crecimiento_VM)
+- A | kM=0.95 | D4: reposo en el período 2813; mayor error contra la fórmula 1.229e-09 (HD)
+- A | kM=0.95 | D5: reposo en el período 2279; mayor error contra la fórmula 9.894e-10 (HD)
+- A | kM=0.95 | D6: reposo en el período 4582; mayor error contra la fórmula 2.802e-09 (rho)
+- A | kM=0.95 | D8: reposo en el período 452; mayor error contra la fórmula 4.181e-10 (rho)
+- A | phiM=0.0005 | D1: reposo en el período 101; mayor error contra la fórmula 2.728e-09 (HD)
+- A | phiM=0.0005 | D3: colapso en el período 1179; mayor error contra la fórmula 2.737e-09 (crecimiento_VM)
+- A | phiM=0.0005 | D4: reposo en el período 5421; mayor error contra la fórmula 2.468e-09 (HD)
+- A | phiM=0.0005 | D5: reposo en el período 4380; mayor error contra la fórmula 1.984e-09 (HD)
+- A | phiM=0.0005 | D6: reposo en el período 8708; mayor error contra la fórmula 2.885e-09 (rho)
+- A | phiM=0.0005 | D8: reposo en el período 587; mayor error contra la fórmula 1.051e-08 (HD)
+- A | phiM=0.002 | D1: reposo en el período 101; mayor error contra la fórmula 2.728e-09 (HD)
+- A | phiM=0.002 | D3: colapso en el período 1116; mayor error contra la fórmula 2.737e-09 (crecimiento_VM)
+- A | phiM=0.002 | D4: reposo en el período 1458; mayor error contra la fórmula 5.911e-10 (HD)
+- A | phiM=0.002 | D5: reposo en el período 1195; mayor error contra la fórmula 7.851e-10 (rho)
+- A | phiM=0.002 | D6: reposo en el período 2317; mayor error contra la fórmula 2.758e-09 (rho)
+- A | phiM=0.002 | D8: reposo en el período 304; mayor error contra la fórmula 4.162e-10 (rho)
+- B-1 | phiM=0.0001 | D2: reposo en el período 20759; mayor error contra la fórmula 2.737e-09 (HD)
+- B-1 | phiM=0.0001 | D4: reposo en el período 24953; mayor error contra la fórmula 1.247e-08 (HD)
+- B-1 | phiM=0.0001 | D5: reposo en el período 20132; mayor error contra la fórmula 9.978e-09 (HD)
+- B-1 | phiM=0.0001 | D6: reposo en el período 39699; mayor error contra la fórmula 9.883e-09 (HD)
+- B-1 | phiM=0.0001 | D8: reposo en el período 1830; mayor error contra la fórmula 6.372e-10 (HD)
+- B-1 | phiM=0.0003 | D2: reposo en el período 7309; mayor error contra la fórmula 2.737e-09 (HD)
+- B-1 | phiM=0.0003 | D4: reposo en el período 8801; mayor error contra la fórmula 4.142e-09 (HD)
+- B-1 | phiM=0.0003 | D5: reposo en el período 7103; mayor error contra la fórmula 3.316e-09 (HD)
+- B-1 | phiM=0.0003 | D6: reposo en el período 14042; mayor error contra la fórmula 3.218e-09 (HD)
+- B-1 | phiM=0.0003 | D8: reposo en el período 752; mayor error contra la fórmula 4.177e-10 (rho)
+- B-1 | phiM=0.003 | D2: reposo en el período 838; mayor error contra la fórmula 2.737e-09 (HD)
+- B-1 | phiM=0.003 | D4: reposo en el período 993; mayor error contra la fórmula 5.568e-10 (rho)
+- B-1 | phiM=0.003 | D5: reposo en el período 824; mayor error contra la fórmula 7.817e-10 (rho)
+- B-1 | phiM=0.003 | D6: reposo en el período 1602; mayor error contra la fórmula 2.737e-09 (rho)
+- B-1 | phiM=0.003 | D8: reposo en el período 221; mayor error contra la fórmula 4.078e-10 (rho)
+- B-1 | phiM=0.01 | D2: reposo en el período 285; mayor error contra la fórmula 2.737e-09 (HD)
+- B-1 | phiM=0.01 | D4: reposo en el período 314; mayor error contra la fórmula 5.493e-10 (rho)
+- B-1 | phiM=0.01 | D5: reposo en el período 286; mayor error contra la fórmula 7.772e-10 (rho)
+- B-1 | phiM=0.01 | D6: reposo en el período 2807; mayor error contra la fórmula 2.794e-09 (rho)
+- B-1 | phiM=0.01 | D8: reposo en el período 187; mayor error contra la fórmula 4.153e-10 (rho)
+- B-2 | phi=0.0001 | B1: reposo en el período 227; mayor error contra la fórmula 7.069e-09 (U)
+- B-2 | phi=0.0001 | B2: reposo en el período 12665; mayor error contra la fórmula 3.225e-11 (pf)
+- B-2 | phi=0.01 | B1: reposo en el período 227; mayor error contra la fórmula 6.428e-11 (U)
+- B-2 | phi=0.01 | B2: reposo en el período 265; mayor error contra la fórmula 6.010e-13 (pf)
+- B-2 | phi=0.1 | B1: reposo en el período 227; mayor error contra la fórmula 6.775e-11 (U)
+- B-2 | phi=0.1 | B2: reposo en el período 823; mayor error contra la fórmula 9.852e-14 (pf)
+- B-2 | k=0.1 | B1: reposo en el período 1121; mayor error contra la fórmula 2.286e-10 (pf)
+- B-2 | k=0.1 | B2: reposo en el período 1565; mayor error contra la fórmula 3.235e-12 (pf)
+- B-2 | k=1 | B1: reposo en el período 179; mayor error contra la fórmula 4.992e-10 (U)
+- B-2 | k=1 | B2: reposo en el período 1432; mayor error contra la fórmula 3.165e-12 (pf)
+- B-3 | phiM=0.03 | D2: reposo en el período 115; mayor error contra la fórmula 2.737e-09 (HD)
+- B-3 | phiM=0.03 | D4: reposo en el período 172; mayor error contra la fórmula 5.537e-10 (rho)
+- B-3 | phiM=0.03 | D5: reposo en el período 88; mayor error contra la fórmula 7.704e-10 (rho)
+- B-3 | phiM=0.03 | D6: sin reposo en el período 200000
+- B-3 | phiM=0.03 | D8: error del motor al calcular el período 62
+- B-3 | phiM=0.1 | D2: reposo en el período 98; mayor error contra la fórmula 2.751e-09 (HD)
+- B-3 | phiM=0.1 | D4: reposo en el período 184; mayor error contra la fórmula 5.486e-10 (rho)
+- B-3 | phiM=0.1 | D5: error del motor al calcular el período 58
+- B-3 | phiM=0.1 | D6: sin reposo en el período 200000
+- B-3 | phiM=0.1 | D8: error del motor al calcular el período 58
+- C | m=2 | B1: reposo en el período 382; mayor error contra la fórmula 2.396e-09 (U)
+- C | m=2 | B2: reposo en el período 2678; mayor error contra la fórmula 1.270e-11 (pf)
+- C | m=2 | C1: reposo en el período 343; mayor error contra la fórmula 2.401e-09 (U)
+- C | m=2 | C2: reposo en el período 351; mayor error contra la fórmula 3.350e-09 (U)
+- C | m=2 | D1: reposo en el período 137; mayor error contra la fórmula 1.266e-08 (HD)
+- C | m=2 | D3: colapso en el período 1233; mayor error contra la fórmula 1.268e-08 (crecimiento_VM)
+- C | m=2 | D4: reposo en el período 5235; mayor error contra la fórmula 2.658e-09 (rho)
+- C | m=2 | D5: reposo en el período 4241; mayor error contra la fórmula 3.673e-09 (rho)
+- C | m=2 | D6: reposo en el período 8900; mayor error contra la fórmula 1.294e-08 (rho)
+- C | m=2 | D8: reposo en el período 825; mayor error contra la fórmula 3.047e-09 (HD)
+- C | m=4 | B1: reposo en el período 683; mayor error contra la fórmula 1.064e-08 (U)
+- C | m=4 | B2: reposo en el período 5011; mayor error contra la fórmula 5.134e-11 (pf)
+- C | m=4 | C1: reposo en el período 608; mayor error contra la fórmula 1.065e-08 (U)
+- C | m=4 | C2: reposo en el período 596; mayor error contra la fórmula 1.410e-08 (U)
+- C | m=4 | D1: reposo en el período 207; mayor error contra la fórmula 5.455e-08 (HD)
+- C | m=4 | D3: colapso en el período 1415; mayor error contra la fórmula 5.460e-08 (crecimiento_VM)
+- C | m=4 | D4: reposo en el período 9744; mayor error contra la fórmula 1.141e-08 (rho)
+- C | m=4 | D5: reposo en el período 7886; mayor error contra la fórmula 1.579e-08 (rho)
+- C | m=4 | D6: reposo en el período 17309; mayor error contra la fórmula 5.565e-08 (rho)
+- C | m=4 | D8: reposo en el período 1562; mayor error contra la fórmula 8.304e-09 (rho)
+- D-1 | rho_inicial=0.2 | D1: reposo en el período 2475; mayor error contra la fórmula 2.737e-09 (HD)
+- D-1 | rho_inicial=1e-6 | D1: reposo en el período 3718; mayor error contra la fórmula 2.737e-09 (HD)
+- D-1 | rho_inicial=0.5 | D4: reposo en el período 2828; mayor error contra la fórmula 1.222e-09 (HD)
+- D-1 | rho_inicial=0.2 | D4: reposo en el período 2891; mayor error contra la fórmula 1.221e-09 (HD)
+- D-1 | rho_inicial=0.5 | D5: reposo en el período 2311; mayor error contra la fórmula 9.853e-10 (HD)
+- D-1 | rho_inicial=0.2 | D5: reposo en el período 2334; mayor error contra la fórmula 9.884e-10 (HD)
+- D-1 | rho_inicial=0.5 | D6: reposo en el período 2793; mayor error contra la fórmula 2.801e-09 (rho)
+- D-1 | rho_inicial=0.2 | D6: reposo en el período 2195; mayor error contra la fórmula 2.801e-09 (rho)
+- D-1 | rho_inicial=0.5 | D8: reposo en el período 473; mayor error contra la fórmula 4.169e-10 (rho)
+- D-1 | rho_inicial=0.2 | D8: reposo en el período 451; mayor error contra la fórmula 1.054e-09 (HD)
+- D-2 | reversión: gl=26 desde el 51, gl=30 desde el 351 | D1: reposo en el período 5709; mayor error contra la fórmula 2.737e-09 (HD)
+- E-1 | pgM=2 | D1: reposo en el período 101; mayor error contra la fórmula 2.728e-09 (HD)
+- E-1 | pgM=2 | D3: colapso en el período 1179; mayor error contra la fórmula 2.737e-09 (crecimiento_VM)
+- E-1 | pgM=2 | D4: reposo en el período 5421; mayor error contra la fórmula 2.468e-09 (HD)
+- E-1 | pgM=2 | D5: reposo en el período 4380; mayor error contra la fórmula 1.984e-09 (HD)
+- E-1 | pgM=2 | D6: reposo en el período 8708; mayor error contra la fórmula 2.885e-09 (rho)
+- E-1 | pgM=2 | D8: reposo en el período 587; mayor error contra la fórmula 1.051e-08 (HD)
+- E-1 | pgM=0.25 | D1: reposo en el período 101; mayor error contra la fórmula 2.728e-09 (HD)
+- E-1 | pgM=0.25 | D3: colapso en el período 1097; mayor error contra la fórmula 2.737e-09 (crecimiento_VM)
+- E-1 | pgM=0.25 | D4: reposo en el período 797; mayor error contra la fórmula 5.491e-10 (rho)
+- E-1 | pgM=0.25 | D5: reposo en el período 669; mayor error contra la fórmula 7.766e-10 (rho)
+- E-1 | pgM=0.25 | D6: reposo en el período 1559; mayor error contra la fórmula 2.754e-09 (rho)
+- E-1 | pgM=0.25 | D8: reposo en el período 209; mayor error contra la fórmula 4.171e-10 (rho)
+- E-2 | otro juego de parámetros | B1: reposo en el período 245; mayor error contra la fórmula 2.032e-10 (pf)
+- E-2 | otro juego de parámetros | B2: reposo en el período 2080; mayor error contra la fórmula 7.888e-12 (pf)
+- E-2 | otro juego de parámetros | usuaria tau=0.10 x=0: reposo en el período 218; mayor error contra la fórmula 2.032e-10 (pf)
+- E-2 | otro juego de parámetros | usuaria tau=0.10 x=1: reposo en el período 238; mayor error contra la fórmula 3.947e-10 (U)
+- E-2 | otro juego de parámetros | emisora Tbar=55: reposo en el período 116; mayor error contra la fórmula 1.551e-09 (HD)
+- E-2 | otro juego de parámetros | emisora Tbar=36: colapso en el período 1149; mayor error contra la fórmula 9.145e-10 (crecimiento_VM)
+- E-2 | otro juego de parámetros | emisora Tbar=36 descuento: reposo en el período 2530; mayor error contra la fórmula 1.078e-09 (HD)
+- E-2 | otro juego de parámetros | emisora thetaP=0.5: reposo en el período 1943; mayor error contra la fórmula 8.184e-10 (HD)
+- E-2 | otro juego de parámetros | emisora thetaP=0.5 n=1: reposo en el período 501; mayor error contra la fórmula 8.990e-10 (HD)
+- E-2 | otro juego de parámetros | emisora Tbar=55 n=1: fuera del dominio (el motor: reposo en el período 6817)
+Resumen: resultados/robustez_resumen.csv (168 filas, 67 columnas).
+Tiempo del paso robustez: 100.9 segundos.
+
+== Paso estabilidad ==
+- S-1 | phiM=0.01, m=1 | D6: reposo en el período 2807; mayor error contra la fórmula 2.794e-09 (rho)
+- S-1 | phiM=0.015, m=1 | D6: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.162087, amplitud de rho 0.026830, amplitud de E 1.099811; amplitud de rho por tramo: 1.000000, 0.026831, 0.026831, 0.026831, 0.026831; períodos por vuelta 40.942149
+- S-1 | phiM=0.02, m=1 | D6: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.133734, amplitud de rho 0.179410, amplitud de E 7.141103; amplitud de rho por tramo: 1.000000, 0.179410, 0.179410, 0.179410, 0.179410; períodos por vuelta 40.000000
+- S-1 | phiM=0.03, m=1 | D6: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.105301, amplitud de rho 0.320616, amplitud de E 12.348195; amplitud de rho por tramo: 1.000000, 0.320618, 0.320616, 0.320618, 0.320618; períodos por vuelta 41.099174
+- S-1 | phiM=0.01, m=4 | D6: reposo en el período 10780; mayor error contra la fórmula 5.497e-08 (rho)
+- S-1 | phiM=0.015, m=4 | D6: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.157372, amplitud de rho 0.052989, amplitud de E 0.554926; amplitud de rho por tramo: 1.000000, 0.052989, 0.052989, 0.052989, 0.052989; períodos por vuelta 164.933333
+- S-1 | phiM=0.02, m=4 | D6: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.130106, amplitud de rho 0.191523, amplitud de E 1.968859; amplitud de rho por tramo: 1.000000, 0.191523, 0.191523, 0.191523, 0.191523; períodos por vuelta 162.033333
+- S-1 | phiM=0.03, m=4 | D6: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.099962, amplitud de rho 0.320167, amplitud de E 3.194066; amplitud de rho por tramo: 1.000000, 0.320167, 0.320167, 0.320167, 0.320167; períodos por vuelta 168.714286
+- S-2 | phiM=0.03, m=4 | D2: reposo en el período 325; mayor error contra la fórmula 5.460e-08 (HD)
+- S-2 | phiM=0.03, m=4 | D5: reposo en el período 342; mayor error contra la fórmula 1.548e-08 (rho)
+- S-2 | phiM=0.03, m=4 | D8: reposo en el período 475; mayor error contra la fórmula 8.231e-09 (rho)
+- S-2 | phiM=0.1, m=4 | D2: reposo en el período 206; mayor error contra la fórmula 5.455e-08 (HD)
+- S-2 | phiM=0.1, m=4 | D5: reposo en el período 184; mayor error contra la fórmula 1.544e-08 (rho)
+- S-2 | phiM=0.1, m=4 | D8: reposo en el período 534; mayor error contra la fórmula 8.325e-09 (rho)
+- S-3 | phiM=0.03, rho_inicial=0.17 | D6: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.105244, amplitud de rho 0.320616, amplitud de E 12.348340; amplitud de rho por tramo: 0.836008, 0.320617, 0.320617, 0.320613, 0.320618; períodos por vuelta 41.090909
+- S-4 | phiM=0.03 | D7: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.369868, amplitud de rho 0.999539, amplitud de E 57.908725; amplitud de rho por tramo: 0.999577, 0.999538, 0.999539, 0.999539, 0.999539; períodos por vuelta 25.807292
+Resumen: resultados/estabilidad_resumen.csv (16 filas, 76 columnas).
+Tiempo del paso estabilidad: 192.9 segundos.
+
+== Paso emision ==
+- X1: reposo en el período 98 → resultados/emision/X1.csv
+- X2: marca de colapso de la moneda en el período 1178 → resultados/emision/X2.csv
+- X3: reposo en el período 4675 → resultados/emision/X3.csv
+- X4: reposo en el período 98 → resultados/emision/X4.csv
+- X5: reposo en el período 4201 → resultados/emision/X5.csv
+- X6: marca de colapso de la moneda en el período 1126 → resultados/emision/X6.csv
+Tiempo del paso emision: 2.0 segundos.
+
+== Paso barridos ==
+- A, FT, j=4: marca de colapso de la moneda en el período 1095
+- A, FT, j=6: marca de colapso de la moneda en el período 1098
+- A, FT, j=8: marca de colapso de la moneda en el período 1102
+- A, FT, j=10: marca de colapso de la moneda en el período 1107
+- A, FT, j=12: marca de colapso de la moneda en el período 1114
+- A, FT, j=14: marca de colapso de la moneda en el período 1125
+- A, FT, j=16: marca de colapso de la moneda en el período 1142
+- A, FT, j=18: marca de colapso de la moneda en el período 1180
+- A, FT, j=19: marca de colapso de la moneda en el período 1233
+- A, FT, j=21: reposo en el período 103
+- A, FT, j=22: reposo en el período 102
+- A, FT, j=24: reposo en el período 101
+- A, FT, j=26: reposo en el período 100
+- A, FT, j=28: reposo en el período 99
+- A, FT, j=30: reposo en el período 99
+- A, FT, j=32: reposo en el período 99
+- A, FD, j=4: reposo en el período 3233
+- A, FD, j=6: reposo en el período 2391
+- A, FD, j=8: reposo en el período 2057
+- A, FD, j=10: reposo en el período 1944
+- A, FD, j=12: reposo en el período 1989
+- A, FD, j=14: reposo en el período 2219
+- A, FD, j=16: reposo en el período 2809
+- A, FD, j=18: reposo en el período 4677
+- A, FD, j=19: reposo en el período 8262
+- A, FD, j=21: reposo en el período 103
+- A, FD, j=22: reposo en el período 102
+- A, FD, j=24: reposo en el período 101
+- A, FD, j=26: reposo en el período 100
+- A, FD, j=28: reposo en el período 99
+- A, FD, j=30: reposo en el período 99
+- A, FD, j=32: reposo en el período 99
+- A, PR, j=4: reposo en el período 691
+- A, PR, j=6: reposo en el período 771
+- A, PR, j=8: reposo en el período 878
+- A, PR, j=10: reposo en el período 1025
+- A, PR, j=12: reposo en el período 1243
+- A, PR, j=14: reposo en el período 1596
+- A, PR, j=16: reposo en el período 2280
+- A, PR, j=18: reposo en el período 4213
+- A, PR, j=19: reposo en el período 7803
+- A, PR, j=21: reposo en el período 103
+- A, PR, j=22: reposo en el período 102
+- A, PR, j=24: reposo en el período 101
+- A, PR, j=26: reposo en el período 100
+- A, PR, j=28: reposo en el período 99
+- A, PR, j=30: reposo en el período 99
+- A, PR, j=32: reposo en el período 99
+- B, FT, GX=2.5: reposo en el período 95
+- B, FT, GX=5: reposo en el período 98
+- B, FT, GX=7.5: reposo en el período 100
+- B, FT, GX=9: reposo en el período 102
+- B, FT, GX=11: marca de colapso de la moneda en el período 1335
+- B, FT, GX=12.5: marca de colapso de la moneda en el período 1231
+- B, FT, GX=15: marca de colapso de la moneda en el período 1178
+- B, FT, GX=17.5: marca de colapso de la moneda en el período 1154
+- B, FT, GX=20: marca de colapso de la moneda en el período 1140
+- B, FD, GX=2.5: reposo en el período 95
+- B, FD, GX=5: reposo en el período 98
+- B, FD, GX=7.5: reposo en el período 100
+- B, FD, GX=9: reposo en el período 102
+- B, FD, GX=11: reposo en el período 18119
+- B, FD, GX=12.5: reposo en el período 8261
+- B, FD, GX=15: reposo en el período 4675
+- B, FD, GX=17.5: reposo en el período 3430
+- B, FD, GX=20: reposo en el período 2807
+- B, PR, GX=2.5: reposo en el período 95
+- B, PR, GX=5: reposo en el período 98
+- B, PR, GX=7.5: reposo en el período 100
+- B, PR, GX=9: reposo en el período 102
+- B, PR, GX=11: reposo en el período 17531
+- B, PR, GX=12.5: reposo en el período 7784
+- B, PR, GX=15: reposo en el período 4201
+- B, PR, GX=17.5: reposo en el período 2928
+- B, PR, GX=20: reposo en el período 2268
+- C, FT, gl=22: marca de colapso de la moneda en el período 1109
+- C, FT, gl=24: marca de colapso de la moneda en el período 1121
+- C, FT, gl=26: marca de colapso de la moneda en el período 1150
+- C, FT, gl=27: marca de colapso de la moneda en el período 1190
+- C, FT, gl=29: reposo en el período 229
+- C, FT, gl=30: reposo en el período 51
+- C, FT, gl=31: reposo en el período 220
+- C, FT, gl=32: reposo en el período 224
+- C, FT, gl=34: reposo en el período 226
+- C, FT, gl=36: reposo en el período 232
+- C, FT, gl=38: reposo en el período 239
+- C, FD, gl=22: reposo en el período 1221
+- C, FD, gl=24: reposo en el período 1573
+- C, FD, gl=26: reposo en el período 2584
+- C, FD, gl=27: reposo en el período 4486
+- C, FD, gl=29: reposo en el período 229
+- C, FD, gl=30: reposo en el período 51
+- C, FD, gl=31: reposo en el período 220
+- C, FD, gl=32: reposo en el período 224
+- C, FD, gl=34: reposo en el período 226
+- C, FD, gl=36: reposo en el período 232
+- C, FD, gl=38: reposo en el período 239
+- C, PR, gl=22: reposo en el período 588
+- C, PR, gl=24: reposo en el período 803
+- C, PR, gl=26: reposo en el período 1324
+- C, PR, gl=27: reposo en el período 2040
+- C, PR, gl=29: reposo en el período 235
+- C, PR, gl=30: reposo en el período 51
+- C, PR, gl=31: reposo en el período 222
+- C, PR, gl=32: reposo en el período 224
+- C, PR, gl=34: reposo en el período 226
+- C, PR, gl=36: reposo en el período 232
+- C, PR, gl=38: reposo en el período 239
+- C, FL, gl=22: reposo en el período 1866
+- C, FL, gl=24: reposo en el período 1719
+- C, FL, gl=26: reposo en el período 1587
+- C, FL, gl=27: reposo en el período 1523
+- C, FL, gl=29: reposo en el período 1379
+- C, FL, gl=30: reposo en el período 51
+- C, FL, gl=31: reposo en el período 1342
+- C, FL, gl=32: reposo en el período 1345
+- C, FL, gl=34: reposo en el período 1317
+- C, FL, gl=36: reposo en el período 1280
+- C, FL, gl=38: reposo en el período 1197
+- D, NF, Tbar=55: reposo en el período 9430
+- D, NF, Tbar=60: reposo en el período 4563
+- D, NF, Tbar=70: reposo en el período 1541
+- D, NF, Tbar=80: reposo en el período 1290
+- D, NF, Tbar=90: reposo en el período 1609
+- D, NF, Tbar=100: reposo en el período 2379
+- D, NF, Tbar=110: reposo en el período 3927
+- D, NF, Tbar=120: reposo en el período 10802
+- D, NP, thetaP=0.1: reposo en el período 391
+- D, NP, thetaP=0.2: reposo en el período 411
+- D, NP, thetaP=0.3: reposo en el período 453
+- D, NP, thetaP=0.4: reposo en el período 466
+- D, NP, thetaP=0.5: reposo en el período 484
+- D, NP, thetaP=0.6: reposo en el período 504
+Resumen: resultados/barridos/barridos.csv (133 filas, 50 columnas).
+- trayectoria_phiM_0.01: 1050 períodos, sin regla de corte → resultados/barridos/trayectoria_phiM_0.01.csv
+- trayectoria_phiM_0.03: 1050 períodos, sin regla de corte → resultados/barridos/trayectoria_phiM_0.03.csv
+Tiempo del paso barridos: 28.4 segundos.
+
+== Paso reacciones ==
+- R1a: reposo en el período 219 → resultados/reacciones/R1a.csv
+- R1b: reposo en el período 1514 → resultados/reacciones/R1b.csv
+- R1c: reposo en el período 1826 → resultados/reacciones/R1c.csv
+- R1d: reposo en el período 2432 → resultados/reacciones/R1d.csv
+- R2a: reposo en el período 218 → resultados/reacciones/R2a.csv
+- R2b: reposo en el período 218 → resultados/reacciones/R2b.csv
+- R3a: reposo en el período 219 → resultados/reacciones/R3a.csv
+- R3b: reposo en el período 1631 → resultados/reacciones/R3b.csv
+- B1: reposo en el período 229 → resultados/reacciones/B1.csv
+- B2: reposo en el período 718 → resultados/reacciones/B2.csv
+- B3: reposo en el período 1333 → resultados/reacciones/B3.csv
+- B4: reposo en el período 1458 → resultados/reacciones/B4.csv
+- B5: reposo en el período 224 → resultados/reacciones/B5.csv
+- B6: reposo en el período 219 → resultados/reacciones/B6.csv
+- B7: reposo en el período 1387 → resultados/reacciones/B7.csv
+- B8: reposo en el período 1398 → resultados/reacciones/B8.csv
+- N1: reposo en el período 215 → resultados/reacciones/N1.csv
+- N2: reposo en el período 221 → resultados/reacciones/N2.csv
+- N3: reposo en el período 226 → resultados/reacciones/N3.csv
+- B2a: reposo en el período 1018 (va al resumen)
+- B2b: reposo en el período 623 (va al resumen)
+- B2c: reposo en el período 1764 (va al resumen)
+- B2d: reposo en el período 358 (va al resumen)
+Resumen: resultados/reacciones/resumen.csv (23 filas, 33 columnas).
+Tiempo del paso reacciones: 4.3 segundos.
+
+== Paso recesion ==
+- PU: reposo en el período 302 (estado de partida; no se guarda)
+- P1a: reposo en el período 102 (estado de partida; no se guarda)
+- P1b: reposo en el período 99 (estado de partida; no se guarda)
+- P1c: reposo en el período 101 (estado de partida; no se guarda)
+- P1d: reposo en el período 101 (estado de partida; no se guarda)
+- S4: reposo en el período 217 → resultados/recesion/S4.csv
+- S8: reposo en el período 225 → resultados/recesion/S8.csv
+- S12: reposo en el período 230 → resultados/recesion/S12.csv
+- S20: reposo en el período 240 → resultados/recesion/S20.csv
+- U4: reposo en el período 291 → resultados/recesion/U4.csv
+- U8: reposo en el período 299 → resultados/recesion/U8.csv
+- U12: reposo en el período 306 → resultados/recesion/U12.csv
+- U20: reposo en el período 315 → resultados/recesion/U20.csv
+- M4: reposo en el período 231 → resultados/recesion/M4.csv
+- M8: reposo en el período 2005 → resultados/recesion/M8.csv
+- M12: reposo en el período 2238 → resultados/recesion/M12.csv
+- M20: reposo en el período 2493 → resultados/recesion/M20.csv
+- D4: reposo en el período 231 → resultados/recesion/D4.csv
+- D8: reposo en el período 1972 → resultados/recesion/D8.csv
+- D12: reposo en el período 2103 → resultados/recesion/D12.csv
+- D20: reposo en el período 2156 → resultados/recesion/D20.csv
+- V55-12: reposo en el período 4774 (va al resumen)
+- V55-20: reposo en el período 5764 (va al resumen)
+- V70-12: reposo en el período 239 → resultados/recesion/V70-12.csv
+- V70-20: reposo en el período 248 → resultados/recesion/V70-20.csv
+- L12: reposo en el período 6471 (va al resumen)
+- R12: reposo en el período 872 (va al resumen)
+- G12: reposo en el período 232 → resultados/recesion/G12.csv
+- G20: reposo en el período 241 → resultados/recesion/G20.csv
+- F12: el menor fondo son 5.827589 pesos, 0.815862 períodos de recaudación (va al resumen)
+- F20: el menor fondo son 9.637188 pesos, 1.349206 períodos de recaudación (va al resumen)
+Resumen: resultados/recesion/resumen.csv (26 filas, 56 columnas).
+Tiempo del paso recesion: 11.9 segundos.
+
+== Paso circulacion ==
+- C1: reposo en el período 100 → resultados/circulacion/C1.csv
+- C2: reposo en el período 99 → resultados/circulacion/C2.csv
+- C3: reposo en el período 4643 → resultados/circulacion/C3.csv
+- C4: reposo en el período 103 → resultados/circulacion/C4.csv
+- C2 con Tbar=45: reposo en el período 101 (estado de partida; no se guarda)
+- C5: reposo en el período 1007 → resultados/circulacion/C5.csv
+- C6: reposo en el período 234 → resultados/circulacion/C6.csv
+- C7: reposo en el período 236 → resultados/circulacion/C7.csv
+- C8: reposo en el período 2941 → resultados/circulacion/C8.csv
+- C9: reposo en el período 3203 → resultados/circulacion/C9.csv
+- D1, sin circulación (la corrida casos/D1): reposo en el período 101 (va al resumen)
+- D4, sin circulación (la corrida casos/D4): reposo en el período 2809 (va al resumen)
+- G1, sin circulación (la corrida casos/G1): marca de colapso de la moneda en el período 1150 (va al resumen)
+- M12, sin circulación (la corrida recesion/M12): reposo en el período 2238 (va al resumen)
+Resumen: resultados/circulacion/resumen.csv (13 filas, 24 columnas).
+Tiempo del paso circulacion: 3.2 segundos.
+
+== Paso igualdad ==
+- I1: 20050 períodos, sin regla de corte (va al resumen)
+- I2: 20050 períodos, sin regla de corte (va al resumen)
+Resumen: resultados/igualdad/resumen.csv (16 filas, 11 columnas).
+Tiempo del paso igualdad: 4.4 segundos.
+
+== Paso parametros ==
+- 104 corridas, 240 filas (una por tramo) y 31 columnas → resultados/parametros_de_los_casos.csv
+Tiempo del paso parametros: 0.1 segundos.
+
+== Paso tablas ==
+- tabla_1_linea_de_base: 6 filas y 11 columnas → tablas_de_apoyo/tabla_1_linea_de_base.csv y tablas_de_apoyo/tabla_1_linea_de_base.md
+- tabla_2_provincia_usuaria: 4 filas y 11 columnas → tablas_de_apoyo/tabla_2_provincia_usuaria.csv y tablas_de_apoyo/tabla_2_provincia_usuaria.md
+- tabla_3_provincia_emisora: 6 filas y 15 columnas → tablas_de_apoyo/tabla_3_provincia_emisora.csv y tablas_de_apoyo/tabla_3_provincia_emisora.md
+- tabla_4_impuesto_nacional: 5 filas y 14 columnas → tablas_de_apoyo/tabla_4_impuesto_nacional.csv y tablas_de_apoyo/tabla_4_impuesto_nacional.md
+- tabla_5_choques: 8 filas y 22 columnas → tablas_de_apoyo/tabla_5_choques.csv y tablas_de_apoyo/tabla_5_choques.md
+- tabla_6_robustez: 11 filas y 8 columnas → tablas_de_apoyo/tabla_6_robustez.csv y tablas_de_apoyo/tabla_6_robustez.md
+- tabla_7_estabilidad: 16 filas y 18 columnas → tablas_de_apoyo/tabla_7_estabilidad.csv y tablas_de_apoyo/tabla_7_estabilidad.md
+- tabla_8_formulas: 165 filas y 6 columnas → tablas_de_apoyo/tabla_8_formulas.csv y tablas_de_apoyo/tabla_8_formulas.md
+Tiempo del paso tablas: 1.2 segundos.
+
+== Fin ==
+MANIFIESTO.json: 108 archivos de resultados/ y de tablas_de_apoyo/, con su tamaño y su huella SHA-256.
+Tiempo por paso: casos 7.4 s, robustez 100.9 s, estabilidad 192.9 s, emision 2.0 s, barridos 28.4 s, reacciones 4.3 s, recesion 11.9 s, circulacion 3.2 s, igualdad 4.4 s, parametros 0.1 s, tablas 1.2 s.
+Fin: 2026-12-23 11:47:37; tiempo total 357.3 segundos.

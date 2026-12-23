@@ -1,0 +1,548 @@
+{
+  "motor_sha256": "809921368bf46a7c27f3034fa16028763ebd153f40302b86510cdc5f19009ba0",
+  "replica_sha256": "8aef82621c44702d2da80df83586eaef3e888584c1fd4bd945a73be92457b7b4",
+  "python": "3.12.10",
+  "sistema_operativo": "Windows-11-10.0.26300-SP0",
+  "archivos": [
+    {
+      "ruta": "resultados/barridos/barridos.csv",
+      "tamaño_bytes": 87991,
+      "sha256": "b7237b6c57956fd22024ff109f6ca19125643cc0aa611d41289f7a450699a47a"
+    },
+    {
+      "ruta": "resultados/barridos/trayectoria_phiM_0.01.csv",
+      "tamaño_bytes": 563511,
+      "sha256": "d15a91e5116c8da54674f93af52fe2addd99caa85ae4c9f0b38a180c30f6b7ee"
+    },
+    {
+      "ruta": "resultados/barridos/trayectoria_phiM_0.03.csv",
+      "tamaño_bytes": 559956,
+      "sha256": "c3183402dd9936585d6642c84bf08f61abe5c22e447f507d7ddb19a86a2a3149"
+    },
+    {
+      "ruta": "resultados/casos/B1.csv",
+      "tamaño_bytes": 100641,
+      "sha256": "b911ad0ef996f177df0e4f83ed7c3e380e41c5f6aa1227f1ccdaa4ad86468edb"
+    },
+    {
+      "ruta": "resultados/casos/B2.csv",
+      "tamaño_bytes": 631663,
+      "sha256": "1b109a9f17860fca10cfe9d6eefbc68f7faafa9b7d31a7502e03f7a804ed00fd"
+    },
+    {
+      "ruta": "resultados/casos/B3.csv",
+      "tamaño_bytes": 5589952,
+      "sha256": "e15a059e09ca41d772a8a5c4778609e93bbc42303952eede44a3e9217aba84d4"
+    },
+    {
+      "ruta": "resultados/casos/B4.csv",
+      "tamaño_bytes": 95046,
+      "sha256": "315e036bfb694967ae355baddb7f34d9c1a27b33124a8d91210baae4d121456d"
+    },
+    {
+      "ruta": "resultados/casos/B5.csv",
+      "tamaño_bytes": 94775,
+      "sha256": "cfcf2a853c5efe2858b902197a84caf15424573d5feb1230e1ce8289ac249074"
+    },
+    {
+      "ruta": "resultados/casos/C1.csv",
+      "tamaño_bytes": 96639,
+      "sha256": "98da0dba5686ed4e5ad37ac9d7ea899400f748e26401ae49166ab69eb2271d1a"
+    },
+    {
+      "ruta": "resultados/casos/C2.csv",
+      "tamaño_bytes": 103149,
+      "sha256": "4403756f29659c2c200b82fb35870b260b204abdaa003a91f1d0282d8ee88ae0"
+    },
+    {
+      "ruta": "resultados/casos/C3.csv",
+      "tamaño_bytes": 97526,
+      "sha256": "f410b1264676e4a1b48d43ae4f3fe1a6435e747aa77c7384de79679d67c1575f"
+    },
+    {
+      "ruta": "resultados/casos/C4.csv",
+      "tamaño_bytes": 109783,
+      "sha256": "edf02f8cde15f9bcc7bd955d268bf9848de90a64fa11caefc746825ea68fccd2"
+    },
+    {
+      "ruta": "resultados/casos/D1.csv",
+      "tamaño_bytes": 49022,
+      "sha256": "33520ea1fa271c18bd3907e6e7bba12bcf491377363f57790c4c1a5adef40b8a"
+    },
+    {
+      "ruta": "resultados/casos/D2.csv",
+      "tamaño_bytes": 1277000,
+      "sha256": "d0989d1ec2082c3135575002cc31422a393374c1b70fbfa7cb74956c75ae8a92"
+    },
+    {
+      "ruta": "resultados/casos/D3.csv",
+      "tamaño_bytes": 566522,
+      "sha256": "5dfeea9a6d45f17677438d84eebab7ea3bd71c2bd899f5bef7edc51fb51eac75"
+    },
+    {
+      "ruta": "resultados/casos/D4.csv",
+      "tamaño_bytes": 1549613,
+      "sha256": "70cc4e48a917b8d82408155ff618bb57b745107d60bb1eb71dc61054a87902fc"
+    },
+    {
+      "ruta": "resultados/casos/D5.csv",
+      "tamaño_bytes": 1277909,
+      "sha256": "cb87b765036a0547fab1419e5edc1cbda2e326083f98a4fd3bf3b165902be5e2"
+    },
+    {
+      "ruta": "resultados/casos/D6.csv",
+      "tamaño_bytes": 2516421,
+      "sha256": "33378bbaa896afe2495144b66d9df5eadbe32cbd2eefd1b939d342cf463c1e82"
+    },
+    {
+      "ruta": "resultados/casos/D7.csv",
+      "tamaño_bytes": 1294976,
+      "sha256": "bb284745b5fdfc3006bcbd85e29d1fa8127656eeee4c2eb00d07424fb8813beb"
+    },
+    {
+      "ruta": "resultados/casos/D8.csv",
+      "tamaño_bytes": 253278,
+      "sha256": "6f05fa07f32aa2bb7e482c9ff429233ef3683a421fe847079723e19e7620c1d8"
+    },
+    {
+      "ruta": "resultados/casos/D9.csv",
+      "tamaño_bytes": 49445,
+      "sha256": "57f83d6ab6da7df94fb95604687bc4f86d8baca2eb6ddb56bfc5d08a9bd77780"
+    },
+    {
+      "ruta": "resultados/casos/G1.csv",
+      "tamaño_bytes": 575205,
+      "sha256": "47cf1c5724bb0eacaa3eab5aea0519bf6fdfaa3925760d571060433a4246923b"
+    },
+    {
+      "ruta": "resultados/casos/G2.csv",
+      "tamaño_bytes": 744813,
+      "sha256": "3eef82c8210ce1f70734b2676f89973e32fefeba4f08793344118d346d31b2a6"
+    },
+    {
+      "ruta": "resultados/casos/G3.csv",
+      "tamaño_bytes": 1435642,
+      "sha256": "c6a209b70653fb73829ec6defb3bd3590079da8d60f9c1b62235c665bd766dc5"
+    },
+    {
+      "ruta": "resultados/casos/G4.csv",
+      "tamaño_bytes": 833342,
+      "sha256": "258a7ccfd5a96573e2e0b0841d3ec65ea5e3849cf27a2c5fa000ce0fd6f633ff"
+    },
+    {
+      "ruta": "resultados/casos/G5.csv",
+      "tamaño_bytes": 1068107,
+      "sha256": "ea5fe6dce8edccfe0ab25ad95b895e8dc111dccdf36c8c891aa106027251abe3"
+    },
+    {
+      "ruta": "resultados/casos/G6.csv",
+      "tamaño_bytes": 117033,
+      "sha256": "15feed850d5e0b80c273440ce57aaa05b5be5501e221888c5b857f578f9f0d1e"
+    },
+    {
+      "ruta": "resultados/casos/G7.csv",
+      "tamaño_bytes": 566284,
+      "sha256": "797d642175c6f2dbc25ab783b141b6c09846f8700ba264e3426953399d07e4c1"
+    },
+    {
+      "ruta": "resultados/casos/G8.csv",
+      "tamaño_bytes": 210934,
+      "sha256": "36894bafd2de7d62d9423379597fa48d9d617f31b159ed47255622dc6a75cc1f"
+    },
+    {
+      "ruta": "resultados/casos/base.csv",
+      "tamaño_bytes": 1518736,
+      "sha256": "691ed0c035f9d6080b1ec347a61cbf963b1b40bab47c8e32cfcf11727fa25853"
+    },
+    {
+      "ruta": "resultados/casos/reversion.csv",
+      "tamaño_bytes": 3100770,
+      "sha256": "986b5fd2b602ce2ca68f004eaac0db0a5f679863085b0964eedda801970d3ddd"
+    },
+    {
+      "ruta": "resultados/circulacion/C1.csv",
+      "tamaño_bytes": 48511,
+      "sha256": "ffcff80888663f9f2f3dd1186991a6fc222893886c18531f7601fc7d4a918c1d"
+    },
+    {
+      "ruta": "resultados/circulacion/C2.csv",
+      "tamaño_bytes": 47971,
+      "sha256": "43fb73bf1b9e38cc49c3c0128ece44744c3b35921479535c7869ec956ba4b2f2"
+    },
+    {
+      "ruta": "resultados/circulacion/C3.csv",
+      "tamaño_bytes": 2567371,
+      "sha256": "c6b8b5a2e56df6b57a9d354fdb60fac8627f08a9456db0a655bf846322ed1bfb"
+    },
+    {
+      "ruta": "resultados/circulacion/C4.csv",
+      "tamaño_bytes": 50032,
+      "sha256": "ba3015423e02ba09d4f4c684c9854a48436400504bca0618af5fe11630321fc5"
+    },
+    {
+      "ruta": "resultados/circulacion/C5.csv",
+      "tamaño_bytes": 531336,
+      "sha256": "9c5c51218d59c6a04828cc0f0084a1acbbfb03703f758882dbf0394dbe98ba03"
+    },
+    {
+      "ruta": "resultados/circulacion/C6.csv",
+      "tamaño_bytes": 121046,
+      "sha256": "be54d3144e53353291951d93bbb8e53bee24b3bbae068147c56ec584d781359a"
+    },
+    {
+      "ruta": "resultados/circulacion/C7.csv",
+      "tamaño_bytes": 121760,
+      "sha256": "9b9c93eda791e1e877496aaaa5e0cc834c942eff2b211b34a7ddca2532f0f4b9"
+    },
+    {
+      "ruta": "resultados/circulacion/C8.csv",
+      "tamaño_bytes": 1608831,
+      "sha256": "6c2481049a1d18c6eaa63b549ea3d6224f98253dfe958b1b7db7052da6f834ff"
+    },
+    {
+      "ruta": "resultados/circulacion/C9.csv",
+      "tamaño_bytes": 1742722,
+      "sha256": "09284a2b8ca0dfe931b43e20fc6cd9a2c5bbd838b3b87459fa3d400fac6b3728"
+    },
+    {
+      "ruta": "resultados/circulacion/resumen.csv",
+      "tamaño_bytes": 3848,
+      "sha256": "5cd62c36069b9d03807fc4eb80b46e37ddb15b4e9734382b9c2380bfae7b6839"
+    },
+    {
+      "ruta": "resultados/emision/X1.csv",
+      "tamaño_bytes": 50894,
+      "sha256": "8945428f9ba46f72140dda6a14e91d03a3b09f86657f894dd5985fac994f2c25"
+    },
+    {
+      "ruta": "resultados/emision/X2.csv",
+      "tamaño_bytes": 589343,
+      "sha256": "3d4910fdbfa3cdf390df778942343a44e2d1d4e9a110635488bc04a17675c730"
+    },
+    {
+      "ruta": "resultados/emision/X3.csv",
+      "tamaño_bytes": 2586170,
+      "sha256": "0d261a72feb8b5459c068f7cdbb544e50bbd121f9770b253c90d9ef93d4af92b"
+    },
+    {
+      "ruta": "resultados/emision/X4.csv",
+      "tamaño_bytes": 51690,
+      "sha256": "e4253b75d74e46f05e7bb875df169b262b2635dd23742bb2c310baebde8c8554"
+    },
+    {
+      "ruta": "resultados/emision/X5.csv",
+      "tamaño_bytes": 2363767,
+      "sha256": "0e0282c62198238e1b0dfbb08fbaa93d7c6be73d505ee9f5e59c34a275fd1274"
+    },
+    {
+      "ruta": "resultados/emision/X6.csv",
+      "tamaño_bytes": 570387,
+      "sha256": "37cb147f9c2fbdda2aadfb7a201a9497b906e0dd7ebc3f49e80d65df3920ef8a"
+    },
+    {
+      "ruta": "resultados/estabilidad_resumen.csv",
+      "tamaño_bytes": 16481,
+      "sha256": "64d286d88fee788f189678d3faf4cabaf22a9193ae3f2d5a70dbf390ae58f6a0"
+    },
+    {
+      "ruta": "resultados/igualdad/resumen.csv",
+      "tamaño_bytes": 2341,
+      "sha256": "f1bfe3cf51f953d7ea410ba0229ab8deb5f01bffb0626185d662dd91b9b34e17"
+    },
+    {
+      "ruta": "resultados/parametros_de_los_casos.csv",
+      "tamaño_bytes": 57211,
+      "sha256": "8adee7072d836a1c7be9748efa73ddce7d8f869a33f2d7777894d3d90f36369f"
+    },
+    {
+      "ruta": "resultados/reacciones/B1.csv",
+      "tamaño_bytes": 117590,
+      "sha256": "f561af97b3cc4f9e8c73b63087b47ebbe9f6349c48ce2da17ae4bef686e265a0"
+    },
+    {
+      "ruta": "resultados/reacciones/B2.csv",
+      "tamaño_bytes": 385635,
+      "sha256": "9908c53bf6c33d220f8e400d12ad632075e805ef59a7d45b7ceaf048636c569b"
+    },
+    {
+      "ruta": "resultados/reacciones/B3.csv",
+      "tamaño_bytes": 713928,
+      "sha256": "9bdfceb5316442b1d1b01f45fcaaef9176edbf2bec88cb6b0d08fadf5abe1d57"
+    },
+    {
+      "ruta": "resultados/reacciones/B4.csv",
+      "tamaño_bytes": 792490,
+      "sha256": "0f1311d314e3fb175a9090377cf203a833478a1239692aada23a24bf6612d129"
+    },
+    {
+      "ruta": "resultados/reacciones/B5.csv",
+      "tamaño_bytes": 115581,
+      "sha256": "8574a4aa994456d2249fbfcd7e23c66d9a3b6a7a79adc7a3c2becd7765a03121"
+    },
+    {
+      "ruta": "resultados/reacciones/B6.csv",
+      "tamaño_bytes": 114894,
+      "sha256": "6129007a78d361c38ee0a129d73997cada1cd276e97cf3eff2ff969628d500a5"
+    },
+    {
+      "ruta": "resultados/reacciones/B7.csv",
+      "tamaño_bytes": 676510,
+      "sha256": "e577b252ea342960bbb167cb845f8e2efd42882b4db604c041073f930db55a1d"
+    },
+    {
+      "ruta": "resultados/reacciones/B8.csv",
+      "tamaño_bytes": 727205,
+      "sha256": "3182b04f80d2cce3f166ee5a7572cc081284c7cf723ab480fc193326844e7284"
+    },
+    {
+      "ruta": "resultados/reacciones/N1.csv",
+      "tamaño_bytes": 103249,
+      "sha256": "34f2074bab7ac8205d3514c0218d0c75372579f1ae73e67cd3938095c607913e"
+    },
+    {
+      "ruta": "resultados/reacciones/N2.csv",
+      "tamaño_bytes": 105399,
+      "sha256": "1a88d820d6537e03a167204239d0d9c7c4ed04c010c606d4050b8a3458fad12e"
+    },
+    {
+      "ruta": "resultados/reacciones/N3.csv",
+      "tamaño_bytes": 110706,
+      "sha256": "8759e6e8c34d742f359365551515e6eb18ed39817a2730ede6c7b8db5593ecb0"
+    },
+    {
+      "ruta": "resultados/reacciones/R1a.csv",
+      "tamaño_bytes": 114697,
+      "sha256": "b38102e02d74137b4736ea33f898b47725757eab97e0ae5e4ba09d3f9b308466"
+    },
+    {
+      "ruta": "resultados/reacciones/R1b.csv",
+      "tamaño_bytes": 844622,
+      "sha256": "ee579796b2173d594d08860092124975e8b20fc3c6bfd9c7a4358a60ad96b9f8"
+    },
+    {
+      "ruta": "resultados/reacciones/R1c.csv",
+      "tamaño_bytes": 1017805,
+      "sha256": "e3a31f19db595c230be8bc7ba3a73dd2bc4a7958c04062c08d58e87e0725185f"
+    },
+    {
+      "ruta": "resultados/reacciones/R1d.csv",
+      "tamaño_bytes": 1358105,
+      "sha256": "fc40942ac8af115727755e6460e66fdbf2b4b5feabb2637eeca1d4846488b6d2"
+    },
+    {
+      "ruta": "resultados/reacciones/R2a.csv",
+      "tamaño_bytes": 109993,
+      "sha256": "f398cdf00db5297052e2c2abc171490c4d11bf903ff9971da910b638946c4103"
+    },
+    {
+      "ruta": "resultados/reacciones/R2b.csv",
+      "tamaño_bytes": 110025,
+      "sha256": "a83af7078bdcec07ad5609b1c247d7bf62bf21b02694e5fa3faa382abbe98077"
+    },
+    {
+      "ruta": "resultados/reacciones/R3a.csv",
+      "tamaño_bytes": 115107,
+      "sha256": "6c21324604e602861bfca9fd9a92bbe8289228fdbeebb6882699eed364df2f48"
+    },
+    {
+      "ruta": "resultados/reacciones/R3b.csv",
+      "tamaño_bytes": 909237,
+      "sha256": "70403b58e55a5c5777b22f3b311b622e4b0aa2016e9730b50262bb446f476176"
+    },
+    {
+      "ruta": "resultados/reacciones/resumen.csv",
+      "tamaño_bytes": 10240,
+      "sha256": "ac1f2f766b1356d717fda8dc82a43f964264bb1b85f171ca4711bbbf1e07339b"
+    },
+    {
+      "ruta": "resultados/recesion/D12.csv",
+      "tamaño_bytes": 1148152,
+      "sha256": "37b4918d24f7411b9c49c9d814c8a4e389bf81c5246779204f5baaa98c26b5b5"
+    },
+    {
+      "ruta": "resultados/recesion/D20.csv",
+      "tamaño_bytes": 1176914,
+      "sha256": "4070a9939d457d0b8bcbb43ba4f6012b43f9b2f167e6f35b9f7ec11b54e9d307"
+    },
+    {
+      "ruta": "resultados/recesion/D4.csv",
+      "tamaño_bytes": 118962,
+      "sha256": "d3451252b77887e4ab76b0d9fb50d93000bb77969cae2a7515e90f62a270f01e"
+    },
+    {
+      "ruta": "resultados/recesion/D8.csv",
+      "tamaño_bytes": 1076929,
+      "sha256": "bbcb91b15da54c4abdebc6bca1841f27ee030c637aa2aedee6a675bc61bda923"
+    },
+    {
+      "ruta": "resultados/recesion/G12.csv",
+      "tamaño_bytes": 121332,
+      "sha256": "7366696f8c34d1d6ef5cb6dabfc86f49e44f36c96d296774a72b89e0cdb26310"
+    },
+    {
+      "ruta": "resultados/recesion/G20.csv",
+      "tamaño_bytes": 126048,
+      "sha256": "37bd94ae5136a8bdc2bd1a222391ff7a7e74c04806cb2d11b5e19d981008f737"
+    },
+    {
+      "ruta": "resultados/recesion/M12.csv",
+      "tamaño_bytes": 1219425,
+      "sha256": "9afac4bda8013999ef9c9aa0a676241cf7655af29cd8029041cd8efeca8476e0"
+    },
+    {
+      "ruta": "resultados/recesion/M20.csv",
+      "tamaño_bytes": 1357584,
+      "sha256": "dc72412f376b42908d1d67b7549a393d8402f860e5de3770be3b2c15e7015b2e"
+    },
+    {
+      "ruta": "resultados/recesion/M4.csv",
+      "tamaño_bytes": 118962,
+      "sha256": "d3451252b77887e4ab76b0d9fb50d93000bb77969cae2a7515e90f62a270f01e"
+    },
+    {
+      "ruta": "resultados/recesion/M8.csv",
+      "tamaño_bytes": 1092978,
+      "sha256": "f4cb25c3880d1798566795c012c6ceac93f12dd54d0a9b1bceb8097718f10e22"
+    },
+    {
+      "ruta": "resultados/recesion/S12.csv",
+      "tamaño_bytes": 103309,
+      "sha256": "0a4fd4e1215d5c896545f556187ac1ed2b39120dd4012d0f3d6940df47275619"
+    },
+    {
+      "ruta": "resultados/recesion/S20.csv",
+      "tamaño_bytes": 107814,
+      "sha256": "d64ab76285daab92b19913ddd95fc85c34f0b8b425b2322dc0e873ff1f4c3bf6"
+    },
+    {
+      "ruta": "resultados/recesion/S4.csv",
+      "tamaño_bytes": 97488,
+      "sha256": "40d63b58c71501072f87f8499d24051f8b2313c98f7ea478a0eb72dac810f47c"
+    },
+    {
+      "ruta": "resultados/recesion/S8.csv",
+      "tamaño_bytes": 101039,
+      "sha256": "0572804fc6a0b7a3a09890e287c3794f109150d2ac712eb72a51b8540cdaed0f"
+    },
+    {
+      "ruta": "resultados/recesion/U12.csv",
+      "tamaño_bytes": 147815,
+      "sha256": "ec2944a748e66da69314f22660c68cf29bd5f3531796a953f1a30493e0eff3e4"
+    },
+    {
+      "ruta": "resultados/recesion/U20.csv",
+      "tamaño_bytes": 152105,
+      "sha256": "ba5fca0fd4ef823ff436d0dcc144d5d40c27e94da3b629ef5a124a6ee991ccc9"
+    },
+    {
+      "ruta": "resultados/recesion/U4.csv",
+      "tamaño_bytes": 140520,
+      "sha256": "ca6a2151e90842a8d9c21402701b27fcc3a58ebf716352c13601fbbdf37550eb"
+    },
+    {
+      "ruta": "resultados/recesion/U8.csv",
+      "tamaño_bytes": 144376,
+      "sha256": "928106fc45479ebc03a25270b542785e152e13969ec4a0a6d1afcb464592a475"
+    },
+    {
+      "ruta": "resultados/recesion/V70-12.csv",
+      "tamaño_bytes": 123431,
+      "sha256": "66b93ec54188c0f64a4728f11e08db51cbd1bf92ff09c461fba59947bc0b65ac"
+    },
+    {
+      "ruta": "resultados/recesion/V70-20.csv",
+      "tamaño_bytes": 128088,
+      "sha256": "37b0156a88ba01ac3d8cc2385a6d47bc0d8b7b97c08457bf1d9682b47b05c60b"
+    },
+    {
+      "ruta": "resultados/recesion/resumen.csv",
+      "tamaño_bytes": 14984,
+      "sha256": "4ed940202e62df7db8ef45b78b56e27c6cfe4d89af7818d17773139f37577705"
+    },
+    {
+      "ruta": "resultados/robustez_resumen.csv",
+      "tamaño_bytes": 132392,
+      "sha256": "60618d2ba107ebb3df9f69ee2f72a6adaafa54b453ab9dbfacb8f57a7331000d"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_1_linea_de_base.csv",
+      "tamaño_bytes": 949,
+      "sha256": "7e6cf427928370834cf5de4d6527a5a204a4ea169875868213c95a003a1ae144"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_1_linea_de_base.md",
+      "tamaño_bytes": 1019,
+      "sha256": "be1c690585a4bf6023c2a68c1ba7071eb348348ed5e22b69e92178b6394b16a0"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_2_provincia_usuaria.csv",
+      "tamaño_bytes": 659,
+      "sha256": "d9861c50f4ff97394c7fdaefad498c2330df1ef94e2c1acb04f2089e81d42f5f"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_2_provincia_usuaria.md",
+      "tamaño_bytes": 812,
+      "sha256": "ca3e9574ca5cde5f782fdeea9cb7743e483013d2499c715b5afaf0c63ff99285"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_3_provincia_emisora.csv",
+      "tamaño_bytes": 1229,
+      "sha256": "1ed6f3f7dd38c210362e3ad852be662a0a35738e2c60394b032bdb9bbd23f14b"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_3_provincia_emisora.md",
+      "tamaño_bytes": 1398,
+      "sha256": "175c2778f4bc63664058396717a254bdbf94db2b7d83f566aa46869023862161"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_4_impuesto_nacional.csv",
+      "tamaño_bytes": 1086,
+      "sha256": "0e1ab6491f3ea901c1c4d0076510837c4acf470a1a79313bc010c52c2fe168e2"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_4_impuesto_nacional.md",
+      "tamaño_bytes": 1123,
+      "sha256": "c69c753bae2b242abc933416a16f49c2387239e38cd14043ef38ecd710213631"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_5_choques.csv",
+      "tamaño_bytes": 2782,
+      "sha256": "156b357fd5bceffad2def7a09b1dfc47616c675fe32781dcc2c38914c93d0ca6"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_5_choques.md",
+      "tamaño_bytes": 2542,
+      "sha256": "1799b8fcfc8be828af4cedbe391f34b7dbdeda35e17b2c9da56a936ddc76f4bc"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_6_robustez.csv",
+      "tamaño_bytes": 546,
+      "sha256": "fe1425979b02b237ea6768b9d47fdc39fa995b572b3d8eea1d2f1d9a48a111d1"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_6_robustez.md",
+      "tamaño_bytes": 841,
+      "sha256": "a99a53e8135e770f4854e3daecf76e585bc24afc9f3f241230ab9a30b94b5c96"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_7_estabilidad.csv",
+      "tamaño_bytes": 2800,
+      "sha256": "54bc3ea2af7cb8a15016941a37cea135d9223fa7226f769c7acac7653efc6953"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_7_estabilidad.md",
+      "tamaño_bytes": 3016,
+      "sha256": "ad0cc6b0b47a53573060945ae5f89238a157b0a9923e1ee0872d6c728b9c7d4a"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_8_formulas.csv",
+      "tamaño_bytes": 10259,
+      "sha256": "fc1b99192712313ee9dfc64b53ebc5b5de0d96301e8ac45d34917f791e12d8cf"
+    },
+    {
+      "ruta": "tablas_de_apoyo/tabla_8_formulas.md",
+      "tamaño_bytes": 8959,
+      "sha256": "48e421053cdadebbd58d20ee0c903779c305284b41f253f8f9a5ab332b5fd133"
+    }
+  ]
+}
