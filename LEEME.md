@@ -18,7 +18,7 @@ cuadros y las figuras del artículo.
 | `registro/replica_salida.txt` | Qué hizo la última corrida del programa y cuánto tardó cada paso. |
 | `compara.py` | Compara los resultados de esta carpeta con los de otra corrida, valor por valor. |
 | `cifras_del_articulo.py` | Saca de `resultados/` cada cifra que el artículo da de las simulaciones, y el cuadro 1. |
-| `pba/` | Los órdenes de magnitud para la provincia de Buenos Aires: los datos, el programa que rehace las cifras de la sección 4 del artículo y el cuadro 2, y su `LEEME_pba.md`. |
+| `pba/` | Los órdenes de magnitud para la provincia de Buenos Aires: los datos, el programa que rehace las cifras de la sección 4 del artículo y el cuadro 2, el que arma la serie con los microdatos de la EPH, y su `LEEME_pba.md`. |
 | `figuras.py` | Dibuja las seis figuras del artículo. |
 | `figuras/` | Las seis figuras del artículo, en PNG. |
 
@@ -28,8 +28,9 @@ Para rehacer las corridas alcanzan `motor.py` y `replica.py`. El programa crea o
 ## Qué hace falta
 
 - Python 3. Se usó Python 3.12.
-- Sólo la biblioteca estándar de Python. No hay que instalar nada. La única excepción es
-  `figuras.py`, que necesita matplotlib, numpy, pandas y Pillow.
+- Sólo la biblioteca estándar de Python. No hay que instalar nada. Las excepciones son
+  `figuras.py`, que necesita matplotlib, numpy, pandas y Pillow, y
+  `pba/serie_desde_microdatos.py`, que necesita numpy y pandas, y los microdatos de la EPH.
 - Unos 500 MB de memoria libre. La corrida más larga, de 200 000 períodos, ocupa unos
   400 MB mientras se calcula.
 - Unos 60 MB de disco para los resultados.
@@ -558,7 +559,8 @@ El estado inicial tiene todo en cero salvo pf = 3 y Df = Dg = 1.
 
 ## De las corridas al artículo
 
-Tres programas van de los resultados a lo que el artículo publica. Ninguno corre el modelo.
+Tres programas van de los resultados a lo que el artículo publica, y un cuarto arma una de
+las tablas de `pba/` desde su origen. Ninguno corre el modelo.
 
 - `cifras_del_articulo.py` lee `resultados/` e imprime, para cada cifra que el artículo da de
   las simulaciones, qué dice el artículo, el valor que sale del paquete y de qué archivo sale.
@@ -571,6 +573,13 @@ Tres programas van de los resultados a lo que el artículo publica. Ninguno corr
   `pba/LEEME_pba.md`.
 
       python -B -X utf8 pba/calculos_pba.py
+
+- `pba/serie_desde_microdatos.py` arma `pba/serie_trimestral.csv` con los microdatos de la
+  Encuesta Permanente de Hogares, que distribuye el INDEC y no están en el paquete, y la
+  compara con la del paquete. No hace falta para rehacer las cifras: es para quien quiera
+  llegar hasta el origen de la serie.
+
+      python -B -X utf8 pba/serie_desde_microdatos.py carpeta_con_los_microdatos
 
 - `figuras.py` dibuja las seis figuras con `resultados/` y `pba/`, y las escribe en `figuras/`
   o en la carpeta que se le indique. Las de `figuras/` son las del artículo. Con matplotlib

@@ -9,6 +9,7 @@ son cuentas con datos de la provincia.
 | `serie_trimestral.csv` | Por trimestre, los hogares y los desocupados de los aglomerados de la provincia. |
 | `datos_2024.csv` | Los demás datos que usan las cuentas, cada uno con su unidad y su fuente. |
 | `calculos_pba.py` | El programa que rehace cada cifra de la sección y el cuadro 2. |
+| `serie_desde_microdatos.py` | El programa que arma `serie_trimestral.csv` con los microdatos de la EPH. |
 
 ## Cómo se corre
 
@@ -25,12 +26,18 @@ A la paridad, una unidad de la moneda provincial vale una hora de trabajo. Por e
 obligación y el pool se comparan en horas por semana:
 
     horas de la obligación = horas por hogar × hogares
-    horas del pool         = jornada × personas sin empleo
+    horas del pool         = jornada × personas que entran al programa
 
 De ahí salen las dos medidas del artículo:
 
     puestos que sostiene una hora por hogar   = hogares / jornada
-    horas por hogar que igualan la obligación al pool = jornada × personas sin empleo / hogares
+    horas por hogar que igualan la obligación al pool = jornada × personas que entran / hogares
+
+La base es una sola: los desocupados de 18 años y más. Cuántos entrarían al programa no se
+sabe de antemano, y la cuenta se hace para tres niveles de absorción: que entre la mitad de
+esa cifra, toda o el doble. La cuenta es lineal: cada nivel pide las horas de «todos»
+multiplicadas por el nivel. Como referencia, sumar a los subocupados lleva la cuenta a 2,4
+veces los desocupados.
 
 El cuadro 2 y las cuentas del segundo trimestre de 2024 usan los hogares de Mario (2024),
 4,9 millones, y su jornada de 40 horas. La serie por trimestre usa los hogares de cada
@@ -52,6 +59,9 @@ del tercer trimestre de 2003 al segundo de 2026. Son 88 trimestres.
 | `h25_inf`, `h25_sup`, `h18_inf`, `h18_sup` | Lo mismo con los desocupados menos y más 1,96 errores estándar. |
 | `reserva_indec` | `True` en los trimestres cuyas series el INDEC (2016) pide considerar con reservas. |
 
+El artículo usa las columnas de los desocupados de 18 años y más. Las de 25 años y más están
+en el archivo y ninguna cuenta las usa.
+
 Cómo se armó:
 
 - **Aglomerados.** Partidos del Gran Buenos Aires (código 33), Gran La Plata (2), Bahía
@@ -70,18 +80,31 @@ Cómo se armó:
 
 Los microdatos son públicos y los distribuye el INDEC. No están en esta carpeta.
 
+## `serie_desde_microdatos.py`
+
+Arma la serie desde el origen. Lee las bases individuales de la EPH como las distribuye el
+INDEC, en zip con DBF o con txt, y también archivos DBF o txt sueltos. La serie del paquete
+se armó con las bases en DBF del tercer trimestre de 2003 al segundo de 2015 y con las bases
+en txt desde el segundo trimestre de 2016. De las bases en DBF, cinco se bajaron en .rar y no
+en zip (el primer trimestre, el tercero y el cuarto de 2014, y los dos primeros de 2015): hay
+que descomprimirlas antes.
+
+    python -B -X utf8 serie_desde_microdatos.py <carpeta con los microdatos> [más carpetas] [--salida <carpeta>]
+
+Compara lo que arma con `serie_trimestral.csv`, trimestre por trimestre, y dice cuáles no
+encontró. Con los microdatos del segundo trimestre de 2024 cuenta además los subocupados de
+`datos_2024.csv`. Con `--salida` escribe la serie armada en esa carpeta; sin eso no escribe
+nada. Necesita numpy y pandas.
+
 ## `datos_2024.csv`
 
 Cada fila es un dato: `clave`, `valor`, `unidad` y `fuente`.
 
-- **Hogares, jornada y segunda cuenta.** Son los de Mario (2024).
-- **Población potencialmente empleable de 25 años y más, segundo trimestre de 2024.** Agrega a
-  los desocupados el desempleo oculto en la inactividad. A la población de cada nivel educativo
-  se le aplica la tasa de actividad de referencia y se restan los ocupados, sin bajar de cero;
-  es el criterio de Mario (2018). El archivo trae la población y los ocupados de cada nivel,
-  de la EPH. La tasa de referencia es la de los graduados universitarios de 25 años y más de
-  los seis aglomerados en el segundo trimestre de 2015: 80,55%, la más alta de los segundos
-  trimestres de 2015 a 2024.
+- **Hogares y jornada.** Son los de Mario (2024).
+- **Subocupados de 18 años y más, segundo trimestre de 2024.** Ocupados con `INTENSI` igual a
+  1 (subocupación por insuficiencia horaria) en los seis aglomerados, sumados con `PONDERA`.
+  Mario (2018) dimensiona el programa con los desocupados y los subocupados; aquí son una
+  referencia de hasta dónde llega esa cuenta, no la base.
 - **Salario mínimo.** El salario mínimo, vital y móvil de mayo de 2024, por doce meses. Valuar
   cada jornada completa en un salario mínimo es un supuesto.
 - **Recaudación e impuesto inmobiliario edificado de 2024.** Recaudación tributaria de origen

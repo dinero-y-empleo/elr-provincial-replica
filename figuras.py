@@ -555,66 +555,74 @@ def figura_5(carpeta=None):
 
 # ---------------------------------------------------------------------------------------- figura 6
 def figura_6(carpeta=None):
-    """La PBA: la obligación que iguala al pool, por trimestre, y los puestos que sostiene cada nivel."""
+    """La PBA: la obligación que iguala al pool según cuántos entren, por trimestre, y los puestos que sostiene cada nivel."""
     estilo()
     S = tabla(carpeta, "pba/serie_trimestral.csv")
     P = tabla(carpeta, "pba/datos_2024.csv").set_index("clave")["valor"]
-    # población potencialmente empleable: por nivel educativo, tasa de referencia por población, menos ocupados
-    potencial = sum(max(0.0, float(P["tasa_de_actividad_de_referencia"]) * float(P["poblacion_" + nivel]) - float(P["ocupados_" + nivel]))
-                    for nivel in ("secundario_incompleto", "secundario_completo", "universitario_incompleto", "universitario_completo"))
     HOGARES, JORNADA = 4.9e6, 40.0
+    assert float(P["hogares_del_diseno"]) == HOGARES and float(P["jornada"]) == JORNADA
+    NIVELES = ((0.5, "la mitad"), (1.0, "todos"), (2.0, "el doble"))      # niveles de absorción: la parte de los desocupados que entra
     NEGRO, GRIS_LINEA = "#000000", "#6B6B6B"
-    # todos los trimestres del período, para que la línea se corte donde no hay microdatos
     T = pd.DataFrame([(a, t) for a in range(2003, 2027) for t in (1, 2, 3, 4)], columns=["anio", "trim"])
     T["periodo"] = T["anio"].astype(str) + "T" + T["trim"].astype(str)
     T = T[(T["periodo"] >= S["periodo"].min()) & (T["periodo"] <= S["periodo"].max())]
     D = T.merge(S, on=["periodo", "anio", "trim"], how="left")
     x = (D["anio"] + (D["trim"] - 0.5) / 4).to_numpy()
+    h = D["h18"].to_numpy()
+    TECHO = 26.0
 
     fig, (a, b) = plt.subplots(1, 2, figsize=(ANCHO, 3.5), layout="constrained", gridspec_kw=dict(width_ratios=[1.62, 1.0]))
 
-    # (a) las horas por hogar que igualan la obligación al pool, con los hogares de cada trimestre
+    # (a) las horas por hogar que igualan la obligación al pool, con los hogares de cada trimestre, según cuántos entren
     for nivel in (4, 8, 12):
         a.axhline(nivel, color=GRIS_LINEA, lw=0.7, ls=(0, (4, 3)), zorder=1)
-    a.fill_between(x, D["h18_inf"].to_numpy(), D["h18_sup"].to_numpy(), color="0.87", lw=0, zorder=2)
-    a.fill_between(x, D["h25_inf"].to_numpy(), D["h25_sup"].to_numpy(), color="0.72", lw=0, zorder=2)
-    a.plot(x, D["h18"].to_numpy(), color=GRIS_LINEA, lw=1.4, zorder=3, solid_joinstyle="round")
-    a.plot(x, D["h25"].to_numpy(), color=NEGRO, lw=1.4, zorder=4, solid_joinstyle="round")
-    falta = D["h25"].isna().to_numpy()
+    a.fill_between(x, D["h18_inf"].to_numpy(), D["h18_sup"].to_numpy(), color="0.80", lw=0, zorder=2)
+    a.plot(x, 0.5 * h, color=GRIS_LINEA, lw=0.9, zorder=3, solid_joinstyle="round")
+    a.plot(x, 2.0 * h, color=GRIS_LINEA, lw=0.9, zorder=3, solid_joinstyle="round")
+    a.plot(x, h, color=NEGRO, lw=1.5, zorder=4, solid_joinstyle="round")
+    falta = D["h18"].isna().to_numpy()
     ini = [i for i in range(len(D)) if falta[i] and (i == 0 or not falta[i - 1])]
     fin = [i for i in range(len(D)) if falta[i] and (i == len(D) - 1 or not falta[i + 1])]
     for i, j in zip(ini, fin):
         x0 = float(D["anio"].iloc[i] + (D["trim"].iloc[i] - 1) / 4)
         x1 = float(D["anio"].iloc[j] + D["trim"].iloc[j] / 4)
-        a.axvspan(x0, x1, ymin=0, ymax=12.0 / 13.6, facecolor="white", edgecolor=GRIS_RAYA, hatch="////", lw=0, zorder=2.5)
+        a.axvspan(x0, x1, ymin=0, ymax=23.6 / TECHO, facecolor="white", edgecolor=GRIS_RAYA, hatch="////", lw=0, zorder=2.5)
     res = D[D["reserva_indec"] == True]                        # noqa: E712  (la columna tiene vacíos donde no hay microdatos)
     r0, r1 = float(res["anio"].iloc[0] + (res["trim"].iloc[0] - 1) / 4), 2016.0
-    a.plot([r0, r1], [13.2, 13.2], color=GRIS_LINEA, lw=3, solid_capstyle="butt", zorder=1)
-    nombre(a, (r0 + r1) / 2, 12.9, "series con reservas (INDEC)", va="top", color=GRIS_TEXTO)
-    nombre(a, 2011.6, 6.7, "18 años y más")
-    nombre(a, 2011.6, 1.75, "25 años y más")
+    a.plot([r0, r1], [25.3, 25.3], color=GRIS_LINEA, lw=3, solid_capstyle="butt", zorder=1)
+    nombre(a, (r0 + r1) / 2, 24.75, "series con reservas (INDEC)", va="top", color=GRIS_TEXTO)
+    nombre(a, 2011.7, 14.3, "el doble")
+    nombre(a, 2011.7, 7.1, "todos")
+    nombre(a, 2011.7, 1.35, "la mitad")
     a.set_xlim(2003.3, 2026.75)
-    a.set_ylim(0, 13.6)
+    a.set_ylim(0, TECHO)
     a.set_xticks(np.arange(2004, 2027, 4))
     a.xaxis.set_minor_locator(MultipleLocator(1))
-    a.set_yticks([0, 2, 4, 6, 8, 10, 12])
+    a.set_yticks([0, 4, 8, 12, 16, 20, 24])
     ejes(a, "Trimestre", "Obligación que iguala al " + POOL + "\n(horas por semana y por hogar)", "(a)", dx=-0.04)
     a.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{int(v)}"))
 
-    # (b) los puestos que sostiene cada nivel de la obligación, y los tres pools de 2024T2
+    # (b) los puestos que sostiene cada nivel de la obligación, y los desocupados de 2024T2 según cuántos entren
     q = S[S["periodo"] == "2024T2"].iloc[0]
-    assert float(P["hogares_del_diseno"]) == HOGARES and float(P["jornada"]) == JORNADA
-    pools = (("25 y más", float(q["des25"])), ("18 y más", float(q["des18"])), ("potencialmente\nempleables", potencial))
+    des18 = float(q["des18"])
     hs = np.array([0.0, 14.0])
     b.plot(hs, hs * HOGARES / JORNADA / 1e3, color=NEGRO, lw=1.5, zorder=3)
-    for rotulo_pool, personas in pools:
-        h = personas * JORNADA / HOGARES
-        b.plot([0, h], [personas / 1e3, personas / 1e3], color=GRIS_LINEA, lw=1.0, zorder=2)
-        b.plot([h, h], [0, personas / 1e3], color=GRIS_LINEA, lw=0.8, ls=":", zorder=2)
-        b.plot([h], [personas / 1e3], ls="none", marker="o", mfc="white", mec=NEGRO, ms=5.2, zorder=4)
-        nombre(b, 0.35, personas / 1e3 + 28, rotulo_pool, ha="left", va="bottom")
-        nombre(b, h + (0.25 if h < 10 else -0.25), 40, f"{h:.1f}".replace(".", ","), ha="left" if h < 10 else "right", va="bottom", color=GRIS_TEXTO)
-    nombre(b, 8.2, 760, "puestos que\nsostiene\ncada nivel", ha="left", va="top")
+    for nivel, rotulo in NIVELES:
+        personas = nivel * des18
+        horas = personas * JORNADA / HOGARES
+        b.plot([0, 14], [personas / 1e3, personas / 1e3], color=GRIS_LINEA, lw=0.9, zorder=2)
+        b.plot([horas, horas], [0, personas / 1e3], color=GRIS_LINEA, lw=0.8, ls=":", zorder=2)
+        b.plot([horas], [personas / 1e3], ls="none", marker="o", mfc="white", mec=NEGRO, ms=5.2, zorder=4)
+        nombre(b, horas + 0.25, 40, f"{horas:.1f}".replace(".", ","), ha="left", va="bottom", color=GRIS_TEXTO)
+    nombre(b, 0.45, 1740, "puestos que sostiene\ncada nivel", ha="left", va="top")
+    # a la derecha, el nombre de cada nivel de absorción, a la altura de su línea
+    d = b.twinx()
+    d.set_ylim(0, 1800)
+    d.set_yticks([nivel * des18 / 1e3 for nivel, _ in NIVELES])
+    d.set_yticklabels([rotulo for _, rotulo in NIVELES])
+    d.tick_params(axis="y", length=0, pad=3)
+    for lado in ("top", "right", "left", "bottom"):
+        d.spines[lado].set_visible(False)
     b.set_xlim(0, 14)
     b.set_ylim(0, 1800)
     b.set_xticks(range(0, 15, 2))

@@ -150,6 +150,8 @@ cifra("3.2", "al mismo reposo se llega si la moneda arranca a la mitad de la par
 cifra("3.2", "arranca a la mitad", "0,5", en("casos/D2", 51, "rho"), 1, "casos/D2.csv, rho del período 51", palabras=True)
 cifra("3.2", "y con una obligación proporcional del mismo monto", "1,000", ult("casos/D9", "rho"), 3, "casos/D9.csv, rho", palabras=True)
 cifra("3.2", "del mismo monto: también 10 horas de los contribuyentes", "10", ult("casos/D9", "HD"), 0, "casos/D9.csv, HD")
+cifra("3.2", "del mismo monto: θ_P = 0,32 sobre el ingreso en pesos", "0,32", (1 - TH) * parametro("casos/D9", "thetaP"), 2,
+      "parametros_de_los_casos.csv, D9: (1 − theta)·thetaP; la equivalencia está en MODELO.md, sección 13")
 _ft = [f for f in barrido("A", "FT") if f["termina"] == "reposo"]
 cifra("3.2", "con T̄ entre 52,5", "52,5", min(2.5 * float(f["valor"]) for f in _ft), 1, "barridos.csv, barrido A, diseño FT: 2,5·j")
 cifra("3.2", "y 80 la paridad se mantiene", "80", max(2.5 * float(f["valor"]) for f in _ft), 0, "barridos.csv, barrido A, diseño FT: 2,5·j")
@@ -204,6 +206,7 @@ cifra("3.4", "entre 49% con las velocidades probadas", "49", 100 * res("recesion
 cifra("3.4", "y 93%", "93", 100 * res("recesion", "L12", "rho_min"), 0, "recesion/resumen.csv, L12, rho_min")
 cifra("3.4", "25% con 20 períodos", "25", 100 * res("recesion", "M20", "rho_min"), 0, "recesion/resumen.csv, M20, rho_min")
 cifra("3.4", "con una obligación de 70 no pierde la paridad", "1,000", res("recesion", "V70-12", "rho_min"), 3, "recesion/resumen.csv, V70-12, rho_min", palabras=True)
+cifra("3.4", "con una obligación de 55 baja a 14%", "14", 100 * res("recesion", "V55-12", "rho_min"), 0, "recesion/resumen.csv, V55-12, rho_min")
 cifra("3.4", "el programa en pesos deja hasta 20,3 horas sin empleo", "20,3", res("recesion", "U12", "sin_empleo_max"), 1,
       "recesion/resumen.csv, U12, sin_empleo_max")
 cifra("3.4", "salvo que tenga una reserva de 0,8 períodos de recaudación", "0,8", res("recesion", "F12", "fondo_en_periodos_de_recaudacion"), 1,
@@ -215,6 +218,9 @@ cifra("3.4", "si la Nación paga 20% más por hora, el tipo de cambio sube 20%",
 cifra("3.4", "de 0,1143", "0,1143", (1 - TH) * en("casos/G5", 50, "e"), 4, "casos/G5.csv, (1 − theta)·e del período 50")
 cifra("3.4", "a 0,1371 pesos por unidad", "0,1371", (1 - TH) * ult("casos/G5", "e"), 4, "casos/G5.csv, (1 − theta)·e del último período")
 cifra("3.4", "el salario del programa conserva su valor en horas", "1,000", ult("casos/G5", "rho"), 3, "casos/G5.csv, rho", palabras=True)
+cifra("3.4", "con la suba de golpe el pool llega a 67,5", "67,5", max(float(f["U"]) for f in tray("casos/G5")), 1, "casos/G5.csv, U: el mayor de la corrida")
+cifra("3.4", "y la moneda baja a 98% de la paridad antes de volver", "98", 100 * min(float(f["rho"]) for f in tray("casos/G5")[50:]), 0,
+      "casos/G5.csv, rho: el menor desde el período 50")
 cifra("3.4", "con salario flexible los contribuyentes trabajan las 60 horas de la obligación", "60", ult("casos/G4", "HD"), 0, "casos/G4.csv, HD")
 cifra("3.4", "y ρ = 1", "1,000", ult("casos/G4", "rho"), 3, "casos/G4.csv, rho", palabras=True)
 cifra("3.4", "el tipo de cambio cae 15,3% con g = 26", "15,3", -100 * (ult("casos/G4", "e") / en("casos/G4", 50, "e") - 1), 1,
@@ -230,14 +236,16 @@ cifra("3.4", "con un margen de 20% la obligación pasa de 60 a 84", "84", res("r
 cifra("3.4", "la moneda no se mueve de la par", "1,000", res("reacciones", "R1a", "rho_min_desde_51"), 3, "reacciones/resumen.csv, R1a, rho_min_desde_51", palabras=True)
 cifra("3.4", "el programa contrata las 70 horas", "70", res("reacciones", "R1a", "HU_ultimo"), 0, "reacciones/resumen.csv, R1a, HU_ultimo")
 cifra("3.4", "y los contribuyentes trabajan 14", "14", res("reacciones", "R1a", "HD_ultimo"), 0, "reacciones/resumen.csv, R1a, HD_ultimo")
-cifra("3.4", "0,65 unidades por hora pagada en pesos", "0,65", res("reacciones", "R1a", "DM_ultimo") / res("reacciones", "R1a", "E_ultimo"), 2,
-      "reacciones/resumen.csv, R1a, DM_ultimo/E_ultimo")
-cifra("3.4", "en lugar de 0,40", "0,40", ult("casos/D1", "DM") / ult("casos/D1", "E"), 2, "casos/D1.csv, DM/E")
+cifra("3.4", "pagan 65% del salario neto en pesos", "65", 100 * res("reacciones", "R1a", "DM_ultimo") / res("reacciones", "R1a", "E_ultimo"), 0,
+      "reacciones/resumen.csv, R1a, DM_ultimo/E_ultimo: a la par, una unidad vale una hora de salario neto")
+cifra("3.4", "en lugar de 40%", "40", 100 * ult("casos/D1", "DM") / ult("casos/D1", "E"), 0, "casos/D1.csv, DM/E")
 cifra("3.4", "si demora 10 períodos, la moneda baja a 96% de la par", "96", 100 * res("reacciones", "R1b", "rho_min_desde_51"), 0,
       "reacciones/resumen.csv, R1b, rho_min_desde_51")
 cifra("3.4", "si demora 50, a 0,02%", "0,02", 100 * res("reacciones", "R1d", "rho_min_desde_51"), 2, "reacciones/resumen.csv, R1d, rho_min_desde_51")
-cifra("3.4", "con obligación proporcional y la misma demora no baja de 69%", "69", 100 * res("reacciones", "R3b", "rho_min_desde_51"), 0,
+cifra("3.4", "con obligación proporcional y 50 períodos de demora no baja de 69%", "69", 100 * res("reacciones", "R3b", "rho_min_desde_51"), 0,
       "reacciones/resumen.csv, R3b, rho_min_desde_51")
+cifra("3.4", "si la provincia no responde y el salario es flexible, la moneda baja hasta 4% de la paridad", "4",
+      100 * res("reacciones", "B2", "rho_min_desde_51"), 0, "reacciones/resumen.csv, B2, rho_min_desde_51")
 cifra("3.4", "con un cupo de 50 horas la paridad se conserva en todos los períodos", "1,000", res("reacciones", "R2a", "rho_min_desde_51"), 3,
       "reacciones/resumen.csv, R2a, rho_min_desde_51", palabras=True)
 cifra("3.4", "pero quedan 20 sin empleo", "20", res("reacciones", "R2a", "U_menos_HU_ultimo"), 0, "reacciones/resumen.csv, R2a, U_menos_HU_ultimo")
@@ -278,6 +286,7 @@ for _caso, _dice in (("C4", "80"), ("C6", "86"), ("C8", "90")):
     cifra("figura 2", f"con 25% de la moneda circulando hay paridad con una obligación de {_dice}% del pool", _dice,
           100 * res("circulacion", _caso, "Tbar") / res("circulacion", _caso, "U"), 0, f"circulacion/resumen.csv, {_caso}, Tbar/U")
     cifra("figura 2", f"hay paridad ({_caso})", "1,000", res("circulacion", _caso, "rho"), 3, f"circulacion/resumen.csv, {_caso}, rho", palabras=True)
+cifra("figura 2", "el de 86% es de una corrida con un pool de 70", "70", res("circulacion", "C6", "U"), 0, "circulacion/resumen.csv, C6, U")
 
 # --- Cuadro 1 -----------------------------------------------------------------------------
 RAYA = "—"

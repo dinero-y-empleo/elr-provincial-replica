@@ -1,5 +1,5 @@
 Réplica de las simulaciones del artículo — registro de replica.py
-Comienzo: 2026-12-23 11:41:39
+Comienzo: 2026-12-24 17:56:56
 Python 3.12.10; sistema operativo Windows-11-10.0.26300-SP0
 motor.py, SHA-256 809921368bf46a7c27f3034fa16028763ebd153f40302b86510cdc5f19009ba0
 replica.py, SHA-256 8aef82621c44702d2da80df83586eaef3e888584c1fd4bd945a73be92457b7b4
@@ -36,7 +36,7 @@ Pasos: casos, robustez, estabilidad, emision, barridos, reacciones, recesion, ci
 - G7: marca de colapso de la moneda en el período 1127 → resultados/casos/G7.csv
 - G8: reposo en el período 377 → resultados/casos/G8.csv
 - reversion: reposo en el período 5709 → resultados/casos/reversion.csv
-Tiempo del paso casos: 7.4 segundos.
+Tiempo del paso casos: 6.3 segundos.
 
 == Paso robustez ==
 - referencia | referencia | B1: reposo en el período 227; mayor error contra la fórmula 4.796e-10 (U)
@@ -208,7 +208,7 @@ Tiempo del paso casos: 7.4 segundos.
 - E-2 | otro juego de parámetros | emisora thetaP=0.5 n=1: reposo en el período 501; mayor error contra la fórmula 8.990e-10 (HD)
 - E-2 | otro juego de parámetros | emisora Tbar=55 n=1: fuera del dominio (el motor: reposo en el período 6817)
 Resumen: resultados/robustez_resumen.csv (168 filas, 67 columnas).
-Tiempo del paso robustez: 100.9 segundos.
+Tiempo del paso robustez: 84.4 segundos.
 
 == Paso estabilidad ==
 - S-1 | phiM=0.01, m=1 | D6: reposo en el período 2807; mayor error contra la fórmula 2.794e-09 (rho)
@@ -228,7 +228,7 @@ Tiempo del paso robustez: 100.9 segundos.
 - S-3 | phiM=0.03, rho_inicial=0.17 | D6: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.105244, amplitud de rho 0.320616, amplitud de E 12.348340; amplitud de rho por tramo: 0.836008, 0.320617, 0.320617, 0.320613, 0.320618; períodos por vuelta 41.090909
 - S-4 | phiM=0.03 | D7: sin reposo en el período 200000; últimos 5000 períodos: rho medio 0.369868, amplitud de rho 0.999539, amplitud de E 57.908725; amplitud de rho por tramo: 0.999577, 0.999538, 0.999539, 0.999539, 0.999539; períodos por vuelta 25.807292
 Resumen: resultados/estabilidad_resumen.csv (16 filas, 76 columnas).
-Tiempo del paso estabilidad: 192.9 segundos.
+Tiempo del paso estabilidad: 154.0 segundos.
 
 == Paso emision ==
 - X1: reposo en el período 98 → resultados/emision/X1.csv
@@ -237,7 +237,7 @@ Tiempo del paso estabilidad: 192.9 segundos.
 - X4: reposo en el período 98 → resultados/emision/X4.csv
 - X5: reposo en el período 4201 → resultados/emision/X5.csv
 - X6: marca de colapso de la moneda en el período 1126 → resultados/emision/X6.csv
-Tiempo del paso emision: 2.0 segundos.
+Tiempo del paso emision: 1.5 segundos.
 
 == Paso barridos ==
 - A, FT, j=4: marca de colapso de la moneda en el período 1095
@@ -376,7 +376,7 @@ Tiempo del paso emision: 2.0 segundos.
 Resumen: resultados/barridos/barridos.csv (133 filas, 50 columnas).
 - trayectoria_phiM_0.01: 1050 períodos, sin regla de corte → resultados/barridos/trayectoria_phiM_0.01.csv
 - trayectoria_phiM_0.03: 1050 períodos, sin regla de corte → resultados/barridos/trayectoria_phiM_0.03.csv
-Tiempo del paso barridos: 28.4 segundos.
+Tiempo del paso barridos: 20.6 segundos.
 
 == Paso reacciones ==
 - R1a: reposo en el período 219 → resultados/reacciones/R1a.csv
@@ -403,7 +403,7 @@ Tiempo del paso barridos: 28.4 segundos.
 - B2c: reposo en el período 1764 (va al resumen)
 - B2d: reposo en el período 358 (va al resumen)
 Resumen: resultados/reacciones/resumen.csv (23 filas, 33 columnas).
-Tiempo del paso reacciones: 4.3 segundos.
+Tiempo del paso reacciones: 2.4 segundos.
 
 == Paso recesion ==
 - PU: reposo en el período 302 (estado de partida; no se guarda)
@@ -438,7 +438,7 @@ Tiempo del paso reacciones: 4.3 segundos.
 - F12: el menor fondo son 5.827589 pesos, 0.815862 períodos de recaudación (va al resumen)
 - F20: el menor fondo son 9.637188 pesos, 1.349206 períodos de recaudación (va al resumen)
 Resumen: resultados/recesion/resumen.csv (26 filas, 56 columnas).
-Tiempo del paso recesion: 11.9 segundos.
+Tiempo del paso recesion: 8.6 segundos.
 
 == Paso circulacion ==
 - C1: reposo en el período 100 → resultados/circulacion/C1.csv
@@ -456,17 +456,17 @@ Tiempo del paso recesion: 11.9 segundos.
 - G1, sin circulación (la corrida casos/G1): marca de colapso de la moneda en el período 1150 (va al resumen)
 - M12, sin circulación (la corrida recesion/M12): reposo en el período 2238 (va al resumen)
 Resumen: resultados/circulacion/resumen.csv (13 filas, 24 columnas).
-Tiempo del paso circulacion: 3.2 segundos.
+Tiempo del paso circulacion: 2.3 segundos.
 
 == Paso igualdad ==
 - I1: 20050 períodos, sin regla de corte (va al resumen)
 - I2: 20050 períodos, sin regla de corte (va al resumen)
 Resumen: resultados/igualdad/resumen.csv (16 filas, 11 columnas).
-Tiempo del paso igualdad: 4.4 segundos.
+Tiempo del paso igualdad: 3.3 segundos.
 
 == Paso parametros ==
 - 104 corridas, 240 filas (una por tramo) y 31 columnas → resultados/parametros_de_los_casos.csv
-Tiempo del paso parametros: 0.1 segundos.
+Tiempo del paso parametros: 0.0 segundos.
 
 == Paso tablas ==
 - tabla_1_linea_de_base: 6 filas y 11 columnas → tablas_de_apoyo/tabla_1_linea_de_base.csv y tablas_de_apoyo/tabla_1_linea_de_base.md
@@ -477,9 +477,9 @@ Tiempo del paso parametros: 0.1 segundos.
 - tabla_6_robustez: 11 filas y 8 columnas → tablas_de_apoyo/tabla_6_robustez.csv y tablas_de_apoyo/tabla_6_robustez.md
 - tabla_7_estabilidad: 16 filas y 18 columnas → tablas_de_apoyo/tabla_7_estabilidad.csv y tablas_de_apoyo/tabla_7_estabilidad.md
 - tabla_8_formulas: 165 filas y 6 columnas → tablas_de_apoyo/tabla_8_formulas.csv y tablas_de_apoyo/tabla_8_formulas.md
-Tiempo del paso tablas: 1.2 segundos.
+Tiempo del paso tablas: 0.8 segundos.
 
 == Fin ==
 MANIFIESTO.json: 108 archivos de resultados/ y de tablas_de_apoyo/, con su tamaño y su huella SHA-256.
-Tiempo por paso: casos 7.4 s, robustez 100.9 s, estabilidad 192.9 s, emision 2.0 s, barridos 28.4 s, reacciones 4.3 s, recesion 11.9 s, circulacion 3.2 s, igualdad 4.4 s, parametros 0.1 s, tablas 1.2 s.
-Fin: 2026-12-23 11:47:37; tiempo total 357.3 segundos.
+Tiempo por paso: casos 6.3 s, robustez 84.4 s, estabilidad 154.0 s, emision 1.5 s, barridos 20.6 s, reacciones 2.4 s, recesion 8.6 s, circulacion 2.3 s, igualdad 3.3 s, parametros 0.0 s, tablas 0.8 s.
+Fin: 2026-12-24 18:01:40; tiempo total 284.5 segundos.

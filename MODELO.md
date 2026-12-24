@@ -18,10 +18,11 @@ de una provincia, la M. Tiene tres partes.
   que quedaron sin comprador.
 - **La provincia emisora.** Paga en M las horas de un programa de empleo, abierto a quienes
   no encontraron comprador en pesos, y exige una obligación que sólo se paga en M. Es el
-  modelo básico de Levey (2025) aplicado a una segunda moneda, con tres cambios: la M la
-  piden sólo quienes deben la obligación, y por el monto de la obligación; todo lo que se
-  pide es para pagarla; y la provincia compra además, a su precio, las horas que no tuvieron
-  comprador en pesos, de modo que su emisión no responde a la demanda de M.
+  modelo básico de Levey (2025) aplicado a una segunda moneda, con tres cambios: la M se
+  demanda sólo para pagar la obligación, y por su monto; la provincia compra además, a su
+  precio, las horas que no tuvieron comprador en pesos, de modo que su emisión no responde a
+  la demanda de M; y la brecha entre el precio que fija la provincia y el de reventa se mide
+  contra el primero, p^g_M, y no contra el de reventa (M9′).
 
 Se prende una provincia, la otra o ninguna. Las dos a la vez no son un caso del modelo.
 
@@ -522,13 +523,16 @@ El artículo escribe los precios como salarios por hora.
 | φ, velocidad de ajuste del salario privado | φ⁻ y φ⁺ |
 | ρ, valor del salario del programa frente al salario en pesos | ρ; columna `rho` |
 | e, tipo de cambio en pesos por unidad | (1 − θ)·e con n = 0; e con n = 1 |
+| θ_P, alícuota de la obligación proporcional sobre el ingreso en pesos | (1 − θ)·θ_P con n = 0; θ_P con n = 1; parámetro `thetaP` |
 | X, moneda ofrecida en reventa que no encontró comprador | S^u_M; columna `SuM` |
 | m, margen de la regla de la obligación | parámetro `regla_m` |
 | c, fracción de la moneda ofrecida en reventa que se gasta en contratar horas del pool | parámetro `circ` |
 
 La columna `e` es el precio de la M en pesos antes del impuesto nacional. El ingreso en pesos
 lo paga; el ingreso en M, con n = 0, no. Por eso el tipo de cambio que deja lo mismo en la
-mano es (1 − θ)·e con n = 0, y e con n = 1. `LEEME.md` lo llama `e_neto`.
+mano es (1 − θ)·e con n = 0, y e con n = 1. `LEEME.md` lo llama `e_neto`. La alícuota de la
+obligación proporcional se convierte con ese mismo tipo de cambio, y por eso la del artículo
+es (1 − θ)·θ_P con n = 0: la corrida D9, con `thetaP` = 0,4 y θ = 0,2, es la de θ_P = 0,32.
 
 Con ρ ≤ 1, (M9′) da D^ū_M = (H^D / p^g_M)·(1 − ρ), y (M6) es la ecuación de ajuste del valor
 de la moneda que escribe el artículo:
