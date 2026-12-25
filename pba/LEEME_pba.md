@@ -33,11 +33,15 @@ De ahí salen las dos medidas del artículo:
     puestos que sostiene una hora por hogar   = hogares / jornada
     horas por hogar que igualan la obligación al pool = jornada × personas que entran / hogares
 
-La base es una sola: los desocupados de 18 años y más. Cuántos entrarían al programa no se
-sabe de antemano, y la cuenta se hace para tres niveles de absorción: que entre la mitad de
-esa cifra, toda o el doble. La cuenta es lineal: cada nivel pide las horas de «todos»
-multiplicadas por el nivel. Como referencia, sumar a los subocupados lleva la cuenta a 2,4
-veces los desocupados.
+El pool no son sólo los desocupados: con el programa en marcha se ofrecerían también personas
+que hoy no buscan empleo, y cuántas no se sabe de antemano. La cuenta parte de una sola base,
+los desocupados de 18 años y más, y se hace para tres niveles de absorción: que entre la
+mitad de esa cifra, toda o el doble. El doble equivale a un inactivo por cada desocupado, la
+proporción que Galasso y Ravallion (2004) estiman entre quienes consiguieron trabajo por el
+Plan Jefes y Jefas de Hogar.
+
+La cuenta es lineal: cada nivel pide las horas de «todos» multiplicadas por el nivel. Como
+referencia, sumar a los subocupados lleva la cuenta a 2,4 veces los desocupados.
 
 El cuadro 2 y las cuentas del segundo trimestre de 2024 usan los hogares de Mario (2024),
 4,9 millones, y su jornada de 40 horas. La serie por trimestre usa los hogares de cada
@@ -55,7 +59,7 @@ del tercer trimestre de 2003 al segundo de 2026. Son 88 trimestres.
 | `hogares` | Hogares de esos aglomerados. |
 | `des25`, `des18` | Desocupados de 25 años y más, y de 18 años y más. |
 | `ee_des25`, `ee_des18` | Error estándar de cada uno. |
-| `h25`, `h18` | Horas por semana y por hogar que igualan la obligación al pool: 40 × desocupados / hogares. |
+| `h25`, `h18` | Horas por semana y por hogar que hacen falta para todos los desocupados de cada grupo de edad: 40 × desocupados / hogares. |
 | `h25_inf`, `h25_sup`, `h18_inf`, `h18_sup` | Lo mismo con los desocupados menos y más 1,96 errores estándar. |
 | `reserva_indec` | `True` en los trimestres cuyas series el INDEC (2016) pide considerar con reservas. |
 
@@ -121,5 +125,5 @@ Cada fila es un dato: `clave`, `valor`, `unidad` y `fuente`.
 
 ## Referencias
 
-INDEC (2016), Mario (2018) y Mario (2024): las referencias completas están en la bibliografía
-del artículo.
+Galasso y Ravallion (2004), INDEC (2016), Mario (2018) y Mario (2024): las referencias
+completas están en la bibliografía del artículo.

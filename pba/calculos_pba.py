@@ -41,8 +41,8 @@ NIVELES = (("la mitad", 0.5), ("todos", 1.0), ("el doble", 2.0))     # niveles d
 # --- Las cuentas ---------------------------------------------------------------------------
 # Puestos de una jornada que sostiene, a la paridad, una hora por semana y por hogar.
 PUESTOS_POR_HORA = HOGARES / JORNADA
-# Horas por semana y por hogar con las que la obligación iguala al pool de desocupados de 18
-# años y más, con los hogares de cada trimestre: jornada × desocupados / hogares.
+# Horas por semana y por hogar que hacen falta para todos los desocupados de 18 años y más,
+# con los hogares de cada trimestre: jornada × desocupados / hogares.
 H18 = [JORNADA * float(f["des18"]) / float(f["hogares"]) for f in SERIE]
 CON_RESERVAS = [f["reserva_indec"] == "True" for f in SERIE]
 T2024 = next(f for f in SERIE if f["periodo"] == "2024T2")
@@ -99,7 +99,7 @@ cifra("y con los subocupados, 12,9", "12,9", (DES18 + SUBOCUPADOS) / PUESTOS_POR
 cifra("con cuatro horas, 76% del salario en pesos si entran todos los desocupados", "76", 100 * 4 * PUESTOS_POR_HORA / DES18, 0,
       "4 × puestos por hora / des18: la razón entre los puestos que la obligación sostiene y los que entran")
 cifra("y 38% si entra el doble", "38", 100 * 4 * PUESTOS_POR_HORA / (2 * DES18), 0, "4 × puestos por hora / (2 × des18)")
-cifra("la obligación que iguala al pool de desocupados fue de 4", "4", min(H18), 1, "serie_trimestral.csv: mínimo de jornada × des18 / hogares", recorta=True)
+cifra("la obligación que hace falta para todos los desocupados fue de 4", "4", min(H18), 1, "serie_trimestral.csv: mínimo de jornada × des18 / hogares", recorta=True)
 cifra("a 11,5 horas entre 2003 y 2026", "11,5", max(H18), 1, "serie_trimestral.csv: máximo de jornada × des18 / hogares")
 cifra("en el segundo trimestre de 2026, de 5,2", "5,2", JORNADA * float(T2026["des18"]) / float(T2026["hogares"]), 1, "serie_trimestral.csv, 2026T2")
 cifra("cuatro horas habrían alcanzado para todos en uno", "1", alcanza(4), 0, "serie_trimestral.csv: trimestres con 4 mayor que jornada × des18 / hogares",
